@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🚀 My Pulse | POLYTRA AFRICA</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0078D4;
+      --primary-dark: #005a9e;
+      --secondary: #2c3e50;
+      --accent: #00b7c3;
+      --light: #f8f9fa;
+      --dark: #343a40;
+      --success: #28a745;
+      --warning: #ffc107;
+      --danger: #dc3545;
+      --gray: #6c757d;
+      --sidebar-width: 280px;
+      --header-height: 70px;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      margin: 0;
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+      background-color: #f5f7f9;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* Layout */
+    .app-container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: linear-gradient(to bottom, var(--primary), var(--primary-dark));
+      color: white;
+      height: 100vh;
+      position: fixed;
+      left: 0;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 1000;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      transition: var(--transition);
+    }
+
+    .sidebar-header {
+      padding: 20px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .sidebar-header h2 {
+      font-weight: 600;
+      font-size: 1.4rem;
+      margin: 0;
+    }
+
+    .sidebar-header p {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      margin-top: 5px;
+    }
+
+    .nav-menu {
+      flex: 1;
+      padding: 20px 0;
+      overflow-y: auto;
+    }
+
+    .nav-item {
+      padding: 12px 25px;
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.9);
+      transition: var(--transition);
+      border-left: 4px solid transparent;
+    }
+
+    .nav-item:hover, .nav-item.active {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+      border-left-color: var(--accent);
+    }
+
+    .nav-item i {
+      margin-right: 15px;
+      font-size: 1.1rem;
+      width: 24px;
+      text-align: center;
+    }
+
+    .sidebar-footer {
+      padding: 15px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logout-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: var(--transition);
+    }
+
+    .logout-btn:hover {
+      background-color: var(--danger);
+    }
+
+    .logout-btn i {
+      margin-right: 10px;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      padding: 30px;
+      transition: var(--transition);
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #eaeaea;
+    }
+
+    .header h1 {
+      color: var(--secondary);
+      font-weight: 600;
+      font-size: 1.8rem;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 15px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .btn i {
+      margin-right: 8px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    /* Tabs */
+    .tabs-container {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      margin-bottom: 25px;
+    }
+
+    .tabs {
+      display: flex;
+      background-color: #f8f9fa;
+      border-bottom: 1px solid #eaeaea;
+      padding: 0 20px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      padding: 15px 20px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+      color: var(--gray);
+      position: relative;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .tab-btn i {
+      margin-right: 10px;
+      font-size: 1.1rem;
+    }
+
+    .tab-btn:hover {
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background-color: var(--primary);
+      border-radius: 3px 3px 0 0;
+    }
+
+    /* Iframe Container */
+    .iframe-container {
+      position: relative;
+      height: calc(100vh - 220px);
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+    }
+
+    .tab-frame {
+      display: none;
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 10px;
+    }
+
+    .tab-frame.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    /* Loading indicator */
+    .loader {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      flex-direction: column;
+    }
+
+    .loader-spinner {
+      width: 50px;
+      height: 50px;
+      border: 5px solid #f3f3f3;
+      border-top: 5px solid var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 15px;
+    }
+
+    .loader-text {
+      color: var(--gray);
+      font-size: 1rem;
+    }
+    
+    /* Connection error message */
+    .connection-error {
+      display: none;
+      text-align: center;
+      padding: 30px;
+      color: var(--danger);
+    }
+    
+    .connection-error i {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+    
+    .connection-error p {
+      margin-bottom: 20px;
+    }
+
+    /* Responsive */
+    .menu-toggle {
+      display: none;
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 1100;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      
+      .main-content {
+        margin-left: 0;
+      }
+      
+      .menu-toggle {
+        display: flex;
+      }
+      
+      .tabs {
+        flex-wrap: wrap;
+      }
+      
+      .tab-btn {
+        padding: 12px 15px;
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .main-content {
+        padding: 15px;
+      }
+      
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+      }
+      
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+      
+      .btn {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+      }
+      
+      .iframe-container {
+        height: calc(100vh - 280px);
+      }
+    }
+
+    /* Welcome message */
+    .welcome-message {
+      background: linear-gradient(to right, var(--primary), var(--accent));
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .welcome-message h2 {
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 1.5rem;
+    }
+
+    .welcome-message p {
+      opacity: 0.9;
+      margin-bottom: 0;
+    }
+    
+    /* Dashboard status */
+    .dashboard-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+    
+    .status-indicator {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    
+    .status-connected {
+      background-color: var(--success);
+    }
+    
+    .status-loading {
+      background-color: var(--warning);
+    }
+    
+    .status-error {
+      background-color: var(--danger);
+    }
+  </style>
+</head>
+<body>
+  <!-- Mobile Menu Toggle -->
+  <button class="menu-toggle" id="menuToggle">
+    <i class="fas fa-bars"></i>
+  </button>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2>MY PULSE</h2>
+        <p>Business Intelligence Portal</p>
+      </div>
+
+      <div class="nav-menu">
+        <a href="#" class="nav-item active">
+          <i class="fas fa-home"></i> Home
+        </a>
+        <a href="#" class="nav-item" onclick="showTab(0)">
+          <i class="fas fa-chart-bar"></i> Master Tracking
+        </a>
+        <a href="#" class="nav-item" onclick="showTab(1)">
+          <i class="fas fa-truck"></i> Dashboard KYC
+        </a>
+        <a href="#" class="nav-item" onclick="showTab(2)">
+          <i class="fas fa-shipping-fast"></i> Exports Monitoring
+        </a>
+        <a href="#" class="nav-item" onclick="showTab(3)">
+          <i class="fas fa-file-invoice-dollar"></i> Invoicing
+        </a>
+        <a href="#" class="nav-item" onclick="showTab(4)">
+          <i class="fas fa-route"></i> Tracking vs Transporters
+        </a>
+        <a href="chat.html" class="nav-item">
+          <i class="fas fa-comments"></i> Message
+        </a>
+        <a href="settings.html" class="nav-item">
+          <i class="fas fa-cog"></i> Settings
+        </a>
+        <a href="help.html" class="nav-item">
+          <i class="fas fa-question-circle"></i> Help & Support
+        </a>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="#" class="logout-btn" id="logoutButton">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="main-content">
+      <div class="header">
+        <h1>📊 Power BI Dashboards</h1>
+        <div class="header-actions">
+          <button class="btn btn-primary" onclick="refreshDashboards()">
+            <i class="fas fa-sync-alt"></i> Refresh
+          </button>
+        </div>
+      </div>
+
+      <div class="welcome-message">
+        <h2>Welcome to your Dashboard Portal</h2>
+        <p>Access all your business intelligence reports in one place. Select a dashboard to view detailed analytics.</p>
+        <div class="dashboard-status">
+          <span class="status-indicator status-connected"></span>
+          <span>Connected to Power BI Service</span>
+        </div>
+      </div>
+
+      <div class="tabs-container">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="showTab(0)">
+            <i class="fas fa-chart-bar"></i> Master Tracking
+          </button>
+          <button class="tab-btn" onclick="showTab(1)">
+            <i class="fas fa-truck"></i> Dashboard KYC
+          </button>
+          <button class="tab-btn" onclick="showTab(2)">
+            <i class="fas fa-shipping-fast"></i> Exports Monitoring
+          </button>
+          <button class="tab-btn" onclick="showTab(3)">
+            <i class="fas fa-file-invoice-dollar"></i> Invoicing
+          </button>
+          <button class="tab-btn" onclick="showTab(4)">
+            <i class="fas fa-route"></i> Tracking vs Transporters
+          </button>
+        </div>
+      </div>
+
+      <div class="iframe-container">
+        <div class="loader" id="loader">
+          <div class="loader-spinner"></div>
+          <p class="loader-text">Loading dashboard...</p>
+        </div>
+        
+        <div class="connection-error" id="connectionError">
+          <i class="fas fa-wifi"></i>
+          <h3>Connection Error</h3>
+          <p>Unable to load the Power BI dashboard. Please check your internet connection and try again.</p>
+          <button class="btn btn-primary" onclick="retryConnection()">
+            <i class="fas fa-redo"></i> Retry Connection
+          </button>
+        </div>
+        
+        <iframe class="tab-frame active" id="frame0" src="about:blank" allowfullscreen onload="hideLoader()" onerror="showConnectionError()"></iframe>
+        <iframe class="tab-frame" id="frame1" src="about:blank" allowfullscreen onload="hideLoader()" onerror="showConnectionError()"></iframe>
+        <iframe class="tab-frame" id="frame2" src="about:blank" allowfullscreen onload="hideLoader()" onerror="showConnectionError()"></iframe>
+        <iframe class="tab-frame" id="frame3" src="about:blank" allowfullscreen onload="hideLoader()" onerror="showConnectionError()"></iframe>
+        <iframe class="tab-frame" id="frame4" src="about:blank" allowfullscreen onload="hideLoader()" onerror="showConnectionError()"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Power BI dashboard URLs
+    const dashboardUrls = [
+        "https://app.powerbi.com/reportEmbed?reportId=7caae093-2a64-4c25-ac68-eaddf5ec8b36&autoAuth=true&ctid=7c571c99-cfb5-4c12-a4e1-94c47b960cca",
+        "https://app.powerbi.com/reportEmbed?reportId=77553f24-7ca8-4465-9e85-221a3c9f2312&autoAuth=true&ctid=7c571c99-cfb5-4c12-a4e1-94c47b960cca",
+        "https://app.powerbi.com/reportEmbed?reportId=2242ea8e-85a8-4128-97b7-b69456d57055&autoAuth=true&ctid=7c571c99-cfb5-4c12-a4e1-94c47b960cca",
+        "https://app.powerbi.com/reportEmbed?reportId=e09647ea-0515-4f15-b5bf-145aff5a6686&autoAuth=true&ctid=7c571c99-cfb5-4c12-a4e1-94c47b960cca",
+        "https://app.powerbi.com/reportEmbed?reportId=a5020207-f101-432a-9ae0-e21c2d1dad95&autoAuth=true&ctid=7c571c99-cfb5-4c12-a4e1-94c47b960cca"
+    ];
+    
+    // Dashboard names for display
+    const dashboardNames = [
+        "Sales Analytics",
+        "Dashboard KYC",
+        "Exports Monitoring",
+        "Invoicing",
+        "Tracking vs Transporters"
+    ];
+    
+    // Check if user is logged in
+    window.addEventListener('load', function() {
+        const isLoggedIn = sessionStorage.getItem('isLoggedIn');
+        const currentUser = sessionStorage.getItem('currentUser');
+        
+        if (!isLoggedIn || isLoggedIn !== 'true' || !currentUser) {
+            window.location.href = 'login.html';
+            return;
+        }
+        
+        // Load dashboards only if user is authenticated
+        loadDashboards();
+    });
+    
+    // Initialize dashboards
+    function loadDashboards() {
+        for (let i = 0; i < dashboardUrls.length; i++) {
+            document.getElementById(`frame${i}`).src = dashboardUrls[i];
+        }
+    }
+    
+    // Tab functionality
+    function showTab(index) {
+        const frames = document.querySelectorAll(".tab-frame");
+        const buttons = document.querySelectorAll(".tab-btn");
+        const navItems = document.querySelectorAll(".nav-item");
+        
+        // Show loader when switching tabs
+        document.getElementById('loader').style.display = 'flex';
+        document.getElementById('connectionError').style.display = 'none';
+        
+        frames.forEach((frame, i) => {
+            frame.classList.toggle("active", i === index);
+        });
+
+        buttons.forEach((btn, i) => {
+            btn.classList.toggle("active", i === index);
+        });
+        
+        navItems.forEach((item, i) => {
+            // Skip first item (Home) and adjust index
+            if (i >= 1 && i <= 5) {
+                item.classList.toggle("active", (i - 1) === index);
+            }
+        });
+        
+        // Update page title with dashboard name
+        document.title = `${dashboardNames[index]} | POLYTRA AFRICA`;
+        
+        // Hide sidebar on mobile after selection
+        if (window.innerWidth < 992) {
+            document.getElementById('sidebar').classList.remove('open');
+        }
+    }
+    
+    // Loader control
+    function hideLoader() {
+        document.getElementById('loader').style.display = 'none';
+    }
+    
+    // Show connection error
+    function showConnectionError() {
+        document.getElementById('loader').style.display = 'none';
+        document.getElementById('connectionError').style.display = 'block';
+    }
+    
+    // Retry connection
+    function retryConnection() {
+        document.getElementById('connectionError').style.display = 'none';
+        document.getElementById('loader').style.display = 'flex';
+        
+        const activeFrame = document.querySelector('.tab-frame.active');
+        activeFrame.src = activeFrame.src;
+    }
+    
+    // Refresh all dashboards
+    function refreshDashboards() {
+        document.getElementById('loader').style.display = 'flex';
+        document.getElementById('connectionError').style.display = 'none';
+        
+        for (let i = 0; i < dashboardUrls.length; i++) {
+            document.getElementById(`frame${i}`).src = dashboardUrls[i];
+        }
+    }
+    
+    // Mobile menu toggle
+    document.getElementById('menuToggle').addEventListener('click', function() {
+        document.getElementById('sidebar').classList.toggle('open');
+    });
+    
+    // Close sidebar when clicking outside on mobile
+    document.addEventListener('click', function(event) {
+        const sidebar = document.getElementById('sidebar');
+        const menuToggle = document.getElementById('menuToggle');
+        
+        if (window.innerWidth < 992 && 
+            !sidebar.contains(event.target) && 
+            !menuToggle.contains(event.target) &&
+            sidebar.classList.contains('open')) {
+            sidebar.classList.remove('open');
+        }
+    });
+    
+    // LOGOUT FUNCTIONALITY
+    document.addEventListener('DOMContentLoaded', function() {
+        const logoutBtn = document.getElementById('logoutButton');
+        
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Clear session storage
+                sessionStorage.removeItem('currentUser');
+                sessionStorage.removeItem('isLoggedIn');
+                
+                // Redirect to login page
+                window.location.href = 'login.html';
+            });
+        }
+    });
+
+    // Set timeout to ensure loader shows for at least a moment
+    setTimeout(function() {
+        // Check if any dashboard has loaded
+        const hasError = document.querySelectorAll('.tab-frame').length === 0;
+        if (hasError) {
+            showConnectionError();
+        }
+    }, 5000);
+    
+    // Update navigation icons for better visual distinction
+    document.addEventListener('DOMContentLoaded', function() {
+        // Update Home icon to be more distinct
+        const homeIcon = document.querySelector('.nav-item.active i');
+        if (homeIcon && homeIcon.classList.contains('fa-home')) {
+            // Already has the correct icon
+        }
+        
+        // Ensure all navigation items have proper href attributes
+        const navItems = document.querySelectorAll('.nav-item');
+        navItems.forEach(item => {
+            // For items that should stay on current page, keep href="#"
+            if (item.textContent.includes('Home') || 
+                item.textContent.includes('Master Tracking') ||
+                item.textContent.includes('Dashboard KYC') ||
+                item.textContent.includes('Exports Monitoring') ||
+                item.textContent.includes('Invoicing') ||
+                item.textContent.includes('Tracking vs Transporters')) {
+                // These are fine with href="#" or onclick handlers
+            }
+            // For Message, Settings, Help & Support - they already have proper hrefs
+        });
+    });
+  </script>
+</body>
+</html>

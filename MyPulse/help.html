@@ -1,0 +1,1297 @@
+help.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Support | POLYTRA AFRICA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0078D4;
+            --primary-dark: #005a9e;
+            --secondary: #2c3e50;
+            --accent: #00b7c3;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --gray: #6c757d;
+            --sidebar-width: 280px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            color: var(--secondary);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(to bottom, var(--primary), var(--primary-dark));
+            color: white;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-header h2 {
+            font-weight: 600;
+            font-size: 1.4rem;
+            margin: 0;
+        }
+
+        .sidebar-header p {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        .nav-menu {
+            flex: 1;
+            padding: 20px 0;
+            overflow-y: auto;
+        }
+
+        .nav-item {
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.9);
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+            cursor: pointer;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-left-color: var(--accent);
+        }
+
+        .nav-item i {
+            margin-right: 15px;
+            font-size: 1.1rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .sidebar-footer {
+            padding: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-logout-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            width: 100%;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+
+        .sidebar-logout-btn:hover {
+            background-color: var(--danger);
+        }
+
+        .sidebar-logout-btn i {
+            margin-right: 10px;
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1100;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            width: 40px;
+            height: 40px;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 30px;
+            transition: var(--transition);
+            width: calc(100% - var(--sidebar-width));
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Help Content */
+        .help-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 992px) {
+            .help-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Categories Sidebar */
+        .help-categories {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            height: fit-content;
+        }
+
+        .help-categories h3 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+            font-size: 1.3rem;
+        }
+
+        .category-list {
+            list-style: none;
+        }
+
+        .category-item {
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        .category-item:hover {
+            background-color: rgba(0, 120, 212, 0.1);
+            color: var(--primary);
+        }
+
+        .category-item.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .category-item i {
+            margin-right: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* FAQ Content */
+        .faq-content {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+        }
+
+        .faq-header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .faq-header h2 {
+            color: var(--secondary);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .faq-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .search-box {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.1);
+            outline: none;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .faq-item {
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-question {
+            padding: 20px;
+            background: #f8fafc;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--secondary);
+            border-bottom: 1px solid transparent;
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            background: #edf2f7;
+        }
+
+        .faq-question i {
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: var(--transition);
+            background: white;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 20px;
+            max-height: 500px;
+        }
+
+        .faq-answer p {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .faq-answer ul, .faq-answer ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+            color: var(--gray);
+        }
+
+        .faq-answer li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .faq-answer strong {
+            color: var(--secondary);
+        }
+
+        .step-list {
+            list-style-type: none;
+            counter-reset: step-counter;
+            margin-left: 0;
+        }
+
+        .step-list li {
+            counter-increment: step-counter;
+            margin-bottom: 15px;
+            padding-left: 40px;
+            position: relative;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .step-list li:before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 25px;
+            height: 25px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+        }
+
+        .contact-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .contact-section p {
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 20px;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .header-actions {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 15px;
+            }
+            
+            .help-container {
+                gap: 20px;
+            }
+            
+            .help-categories, .faq-content {
+                padding: 20px;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .btn {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .faq-question {
+                padding: 15px;
+                font-size: 0.95rem;
+            }
+            
+            .faq-answer {
+                padding: 0 15px;
+            }
+            
+            .faq-item.active .faq-answer {
+                padding: 15px;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>MY PULSE</h2>
+            <p>Business Intelligence Portal</p>
+        </div>
+
+        <div class="nav-menu">
+            <a href="Home.html" class="nav-item">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="#" class="nav-item" onclick="navigateToTab(0)">
+                <i class="fas fa-chart-bar"></i> Master Tracking
+            </a>
+            <a href="#" class="nav-item" onclick="navigateToTab(1)">
+                <i class="fas fa-truck"></i> Dashboard KYC
+            </a>
+            <a href="#" class="nav-item" onclick="navigateToTab(2)">
+                <i class="fas fa-shipping-fast"></i> Exports Monitoring
+            </a>
+            <a href="#" class="nav-item" onclick="navigateToTab(3)">
+                <i class="fas fa-file-invoice-dollar"></i> Invoicing
+            </a>
+            <a href="#" class="nav-item" onclick="navigateToTab(4)">
+                <i class="fas fa-route"></i> Tracking vs Transporters
+            </a>
+            <a href="chat.html" class="nav-item">
+                <i class="fas fa-cog"></i> Message
+            </a>
+            <a href="settings.html" class="nav-item">
+                <i class="fas fa-cog"></i> Settings
+            </a>
+            <a href="help.html" class="nav-item active">
+                <i class="fas fa-question-circle"></i> Help & Support
+            </a>
+        </div>
+
+        <div class="sidebar-footer">
+            <button class="sidebar-logout-btn" id="sidebarLogoutBtn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-question-circle"></i>
+                <h1>Help & Support Center</h1>
+            </div>
+            
+            <div class="header-actions">
+                <a href="Home.html" class="btn btn-outline">
+                    <i class="fas fa-home"></i> Dashboard
+                </a>
+                <a href="settings.html" class="btn btn-primary">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+            </div>
+        </div>
+
+        <div class="help-container">
+            <!-- Categories Sidebar -->
+            <div class="help-categories">
+                <h3>Categories</h3>
+                <ul class="category-list">
+                    <li class="category-item active" data-category="getting-started">
+                        <i class="fas fa-rocket"></i> Getting Started
+                    </li>
+                    <li class="category-item" data-category="account">
+                        <i class="fas fa-user"></i> Account Management
+                    </li>
+                    <li class="category-item" data-category="dashboard">
+                        <i class="fas fa-chart-line"></i> Dashboard Usage
+                    </li>
+                    <li class="category-item" data-category="troubleshooting">
+                        <i class="fas fa-tools"></i> Troubleshooting
+                    </li>
+                    <li class="category-item" data-category="security">
+                        <i class="fas fa-shield-alt"></i> Security & Privacy
+                    </li>
+                    <li class="category-item" data-category="powerbi">
+                        <i class="fas fa-chart-bar"></i> Power BI Features
+                    </li>
+                </ul>
+            </div>
+
+            <!-- FAQ Content -->
+            <div class="faq-content">
+                <div class="faq-header">
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Find answers to common questions about using the POLYTRA Dashboard</p>
+                </div>
+
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search for questions or keywords...">
+                </div>
+
+                <div class="faq-list" id="faqList">
+                    <!-- Getting Started Questions -->
+                    <div class="faq-category" data-category="getting-started">
+                        <div class="faq-item" id="faq1">
+                            <div class="faq-question">
+                                <span>How do I log in to the dashboard?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>To log in to your POLYTRA dashboard:</p>
+                                <ol class="step-list">
+                                    <li>Navigate to the login page</li>
+                                    <li>Enter your username (provided by your administrator)</li>
+                                    <li>Enter your password (initial password will be provided by IT department)</li>
+                                    <li>Click the "Login" button</li>
+                                    <li>For first-time login, you'll be prompted to change your password</li>
+                                </ol>
+                                <p><strong>Note:</strong> If you've forgotten your password, contact your system administrator for a reset.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" id="faq2">
+                            <div class="faq-question">
+                                <span>What are the system requirements?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>For optimal performance, ensure your system meets these requirements:</p>
+                                <ul>
+                                    <li><strong>Browser:</strong> Chrome 80+, Firefox 75+, Safari 13+, Edge 80+</li>
+                                    <li><strong>Internet Speed:</strong> Minimum 5 Mbps for Power BI dashboards</li>
+                                    <li><strong>Screen Resolution:</strong> 1366x768 or higher recommended</li>
+                                    <li><strong>JavaScript:</strong> Must be enabled in browser settings</li>
+                                    <li><strong>Cookies:</strong> Must be enabled for session management</li>
+                                </ul>
+                                <p><strong>Pro Tip:</strong> For best experience with Power BI dashboards, use Google Chrome.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" id="faq3">
+                            <div class="faq-question">
+                                <span>How do I navigate between different dashboards?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>You can navigate between dashboards in two ways:</p>
+                                <ol class="step-list">
+                                    <li><strong>Using the sidebar:</strong> Click on the dashboard names in the left sidebar</li>
+                                    <li><strong>Using tabs:</strong> Click on the tab buttons at the top of the main content area</li>
+                                </ol>
+                                <p>Available dashboards include:</p>
+                                <ul>
+                                    <li>Master Tracking</li>
+                                    <li>Dashboard KYC</li>
+                                    <li>Exports Monitoring</li>
+                                    <li>Invoicing</li>
+                                    <li>Tracking vs Transporters</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Account Management Questions -->
+                    <div class="faq-category" data-category="account" style="display: none;">
+                        <div class="faq-item" id="faq4">
+                            <div class="faq-question">
+                                <span>How do I change my username?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>To change your username:</p>
+                                <ol class="step-list">
+                                    <li>Go to Settings (click the settings icon in sidebar or top navigation)</li>
+                                    <li>Navigate to the "Profile Settings" section</li>
+                                    <li>Edit the "Username" field</li>
+                                    <li>Click "Save Profile" to apply changes</li>
+                                </ol>
+                                <p><strong>Important:</strong> Your username must be unique and cannot be already taken by another user. Changing your username will update it across all messages and conversations.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" id="faq5">
+                            <div class="faq-question">
+                                <span>How do I reset or change my password?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>To change your password:</p>
+                                <ol class="step-list">
+                                    <li>Go to Settings → "Change Password" section</li>
+                                    <li>Enter your current password</li>
+                                    <li>Enter your new password (minimum 6 characters)</li>
+                                    <li>Confirm your new password</li>
+                                    <li>Click "Change Password"</li>
+                                </ol>
+                                <p><strong>Password Requirements:</strong></p>
+                                <ul>
+                                    <li>Minimum 6 characters</li>
+                                    <li>Recommended to include uppercase letters</li>
+                                    <li>Recommended to include numbers</li>
+                                    <li>Recommended to include special characters</li>
+                                </ul>
+                                <p><strong>Note:</strong> If you've forgotten your password, contact your system administrator.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" id="faq6">
+                            <div class="faq-question">
+                                <span>How do I update my email address?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>To update your email address:</p>
+                                <ol class="step-list">
+                                    <li>Navigate to Settings → "Profile Settings"</li>
+                                    <li>Find the "Email Address" field</li>
+                                    <li>Enter your new email address</li>
+                                    <li>Click "Save Profile"</li>
+                                </ol>
+                                <p><strong>Important Notes:</strong></p>
+                                <ul>
+                                    <li>The email must be in valid format (example@domain.com)</li>
+                                    <li>Email updates will affect password reset functionality</li>
+                                    <li>Notifications will be sent to the updated email address</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" id="faq7">
+                            <div class="faq-question">
+                                <span>How do I delete my account?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>To delete your account:</p>
+                                <ol class="step-list">
+                                    <li>Go to Settings → "Danger Zone" section</li>
+                                    <li>Click "Delete My Account" button</li>
+                                    <li>A confirmation modal will appear</li>
+                                    <li>Type "DELETE" in the confirmation field</li>
+                                    <li>Click "Delete Account" to confirm</li>
+                                </ol>
+                                <p><strong>⚠️ WARNING:</strong> Account deletion is permanent and cannot be undone!</p>
+                                <ul>
+                                    <li>All your data will be permanently removed</li>
+                                    <li>You will lose access to all dashboards</li>
+                                    <li>Your messages and conversation history will be deleted</li>
+                                    <li>This action cannot be reversed</li>
+                                </ul>
+                                <p><strong>Note for Admins:</strong> The last admin account cannot be deleted to prevent system lockout.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Usage Questions -->
+                    <div class="faq-category" data-category="dashboard" style="display: none;">
+                        <div class="faq-item" id="faq8">
+                            <div class="faq-question">
+                                <span>How do I refresh dashboard data?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>There are several ways to refresh dashboard data:</p>
+                                <ol class="step-list">
+                                    <li><strong>Refresh button:</strong> Click the "Refresh" button in the top-right corner</li>
+                                    <li><strong>Tab switching:</strong> Switch to another tab and back to refresh</li>
+                                    <li><strong>Manual refresh:</strong> Press F5 or Ctrl+R on your keyboard</li>
+                                    <li><strong>Auto-refresh:</strong> Some dashboards refresh automatically every 30 minutes</li>
+                                </ol>
+                                <p><strong>Note:</strong> The refresh button will reload all dashboard data from Power BI servers.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" id="faq9">
+                            <div class="faq-question">
+                                <span>How do I filter data in Power BI dashboards?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Within each Power BI dashboard, you can use built-in filters:</p>
+                                <ol class="step-list">
+                                    <li>Look for the filter pane on the right side of each dashboard</li>
+                                    <li>Expand filter categories to see available options</li>
+                                    <li>Select/deselect checkboxes to filter data</li>
+                                    <li>Use date range selectors for time-based filters</li>
+                                    <li>Click "Apply" or "Clear" to update/remove filters</li>
+                                </ol>
+                                <p><strong>Common Filter Types:</strong></p>
+                                    <ul>
+                                        <li>Date Range (From/To dates)</li>
+                                        <li>Region/Country selection</li>
+                                        <li>Product categories</li>
+                                        <li>Status filters (Pending, Completed, etc.)</li>
+                                        <li>Transportation modes</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="faq-item" id="faq10">
+                                <div class="faq-question">
+                                    <span>Can I export data from the dashboards?</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Yes, most Power BI dashboards support data export:</p>
+                                    <ol class="step-list">
+                                        <li>Click the ellipsis (...) menu in the top-right corner of any Power BI visualization</li>
+                                        <li>Select "Export data" option</li>
+                                        <li>Choose export format (Excel, CSV, or PDF)</li>
+                                        <li>Select "Summarized data" or "Underlying data" based on your needs</li>
+                                        <li>Download the exported file</li>
+                                    </ol>
+                                    <p><strong>Export Limitations:</strong></p>
+                                    <ul>
+                                        <li>Maximum 150,000 rows per export</li>
+                                        <li>Some visualizations may restrict export based on permissions</li>
+                                        <li>PDF exports include the current view of the dashboard</li>
+                                        <li>Exported data respects your current filters</li>
+                                    </ul>
+                                    <p><strong>Note:</strong> Export permissions are controlled by your administrator.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Troubleshooting Questions -->
+                        <div class="faq-category" data-category="troubleshooting" style="display: none;">
+                            <div class="faq-item" id="faq11">
+                                <div class="faq-question">
+                                    <span>What should I do if a dashboard won't load?</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>If a dashboard fails to load, try these steps:</p>
+                                    <ol class="step-list">
+                                        <li><strong>Check your internet connection</strong> - Ensure you have stable internet</li>
+                                        <li><strong>Refresh the page</strong> - Click the refresh button or press F5</li>
+                                        <li><strong>Clear browser cache</strong> - Press Ctrl+Shift+Delete and clear cached data</li>
+                                        <li><strong>Try a different browser</strong> - Switch to Chrome or Firefox</li>
+                                        <li><strong>Check Power BI service status</strong> - Visit status.powerbi.com</li>
+                                        <li><strong>Contact IT support</strong> - If problem persists, contact your IT department</li>
+                                    </ol>
+                                    <p><strong>Common Error Messages:</strong></p>
+                                    <ul>
+                                        <li>"Unable to load visual" - Usually a temporary Power BI issue</li>
+                                        <li>"Access denied" - Check your permissions with administrator</li>
+                                        <li>"Session expired" - Log out and log back in</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="faq-item" id="faq12">
+                                <div class="faq-question">
+                                    <span>Why am I getting a "Connection Error" message?</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>A "Connection Error" typically indicates one of these issues:</p>
+                                    <ol class="step-list">
+                                        <li><strong>Internet Connection:</strong> Check if you're connected to the internet</li>
+                                        <li><strong>Power BI Service:</strong> Power BI servers might be experiencing issues</li>
+                                        <li><strong>Browser Issues:</strong> Try clearing cache or using a different browser</li>
+                                        <li><strong>Firewall Restrictions:</strong> Corporate firewall might be blocking Power BI</li>
+                                        <li><strong>Expired Credentials:</strong> Your Power BI access might need renewal</li>
+                                    </ol>
+                                    <p><strong>Troubleshooting Steps:</strong></p>
+                                    <ol class="step-list">
+                                        <li>Click the "Retry Connection" button on the error screen</li>
+                                        <li>Check if other websites load normally</li>
+                                        <li>Try accessing from a different network (e.g., mobile hotspot)</li>
+                                        <li>Contact your IT department to check firewall settings</li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <div class="faq-item" id="faq13">
+                                <div class="faq-question">
+                                    <span>What should I do if I'm logged out unexpectedly?</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Unexpected logout can occur due to:</p>
+                                    <ol class="step-list">
+                                        <li><strong>Session timeout</strong> - After 8 hours of inactivity</li>
+                                        <li><strong>Browser cache cleared</strong> - Clears login session</li>
+                                        <li><strong>Multiple logins</strong> - Logged in from another device/location</li>
+                                        <li><strong>Password changed</strong> - By you or administrator</li>
+                                    </ol>
+                                    <p><strong>Solution:</strong></p>
+                                    <ol class="step-list">
+                                        <li>Simply log back in with your credentials</li>
+                                        <li>If password doesn't work, contact administrator for reset</li>
+                                        <li>Enable "Remember Me" on login page for longer sessions</li>
+                                        <li>Avoid clearing browser cookies for this site</li>
+                                    </ol>
+                                    <p><strong>Security Note:</strong> Automatic logout after inactivity is a security feature.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Security Questions -->
+                        <div class="faq-category" data-category="security" style="display: none;">
+                            <div class="faq-item" id="faq14">
+                                <div class="faq-question">
+                                    <span>Is my data secure in the dashboard?</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Yes, your data is protected with multiple security layers:</p>
+                                    <ol class="step-list">
+                                        <li><strong>Encryption:</strong> All data is encrypted in transit (HTTPS/TLS)</li>
+                                        <li><strong>Authentication:</strong> Multi-factor login with username/password</li>
+                                        <li><strong>Session Management:</strong> Automatic logout after inactivity</li>
+                                        <li><strong>Access Control:</strong> Role-based permissions for different users</li>
+                                        <li><strong>Data Segregation:</strong> Users can only access authorized data</li>
+                                        <li><strong>Audit Logs:</strong> All activities are logged for security monitoring</li>
+                                    </ol>
+                                    <p><strong>Your Responsibilities:</strong></p>
+                                    <ul>
+                                        <li>Never share your login credentials</li>
+                                        <li>Log out when leaving your workstation</li>
+                                        <li>Use strong, unique passwords</li>
+                                        <li>Report any suspicious activity immediately</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="faq-item" id="faq15">
+                                <div class="faq-question">
+                                    <span>How often should I change my password?</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>We recommend following these password security practices:</p>
+                                    <ol class="step-list">
+                                        <li><strong>Frequency:</strong> Change your password every 90 days</li>
+                                        <li><strong>Strength:</strong> Use at least 8 characters with mix of letters, numbers, and symbols</li>
+                                        <li><strong>Uniqueness:</strong> Don't reuse passwords from other sites</li>
+                                        <li><strong>Storage:</strong> Never write down passwords in unsecured locations</li>
+                                    </ol>
+                                    <p><strong>Password Best Practices:</strong></p>
+                                    <ul>
+                                        <li>Use passphrases instead of simple words (e.g., "Blue-Sky@2024-Summer!")</li>
+                                        <li>Enable two-factor authentication if available</li>
+                                        <li>Use a password manager for secure storage</li>
+                                        <li>Never share passwords via email or chat</li>
+                                    </ul>
+                                    <p><strong>Note:</strong> System may force password changes periodically based on security policy.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Power BI Questions -->
+                        <div class="faq-category" data-category="powerbi" style="display: none;">
+                            <div class="faq-item" id="faq16">
+                                <div class="faq-question">
+                                    <span>How do I interact with Power BI charts and graphs?</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Power BI dashboards offer rich interactivity:</p>
+                                    <ol class="step-list">
+                                        <li><strong>Hover for Details:</strong> Hover over any data point to see detailed information</li>
+                                        <li><strong>Click to Filter:</strong> Click on chart elements to filter other visuals</li>
+                                        <li><strong>Cross-filtering:</strong> Selections in one chart affect all related charts</li>
+                                        <li><strong>Drill Down:</strong> Click the drill-down icon (↓) to see detailed data</li>
+                                        <li><strong>Zoom:</strong> Use mouse wheel to zoom in/out on time-based charts</li>
+                                        <li><strong>Selection:</strong> Click and drag to select multiple data points</li>
+                                    </ol>
+                                    <p><strong>Navigation Controls:</strong></p>
+                                    <ul>
+                                        <li><strong>Reset:</strong> Click the home icon to reset all filters</li>
+                                        <li><strong>Undo:</strong> Ctrl+Z to undo last action</li>
+                                        <li><strong>Focus Mode:</strong> Click expand icon (□) for full-screen view of a visual</li>
+                                        <li><strong>Bookmarks:</strong> Save specific views for quick access</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="faq-item" id="faq17">
+                                <div class="faq-question">
+                                    <span>How often is Power BI data updated?</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Data refresh frequency depends on the specific dashboard:</p>
+                                    <ul>
+                                        <li><strong>Real-time dashboards:</strong> Updated every 5-15 minutes</li>
+                                        <li><strong>Daily reports:</strong> Refreshed once per day (usually overnight)</li>
+                                        <li><strong>Weekly reports:</strong> Updated every Monday morning</li>
+                                        <li><strong>Monthly reports:</strong> Refreshed on the 1st of each month</li>
+                                    </ul>
+                                    <p><strong>How to check refresh status:</strong></p>
+                                    <ol class="step-list">
+                                        <li>Look for "Last updated" timestamp in dashboard header</li>
+                                        <li>Check the Power BI service status bar</li>
+                                        <li>Contact dashboard owner for specific refresh schedules</li>
+                                    </ol>
+                                    <p><strong>Manual Refresh:</strong> You can manually refresh any dashboard using the refresh button, but this only updates cached data, not the underlying source data.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item" id="faq18">
+                                <div class="faq-question">
+                                    <span>Can I customize Power BI dashboards?</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>User customization options include:</p>
+                                    <ol class="step-list">
+                                        <li><strong>Personal Bookmarks:</strong> Save your own views and filters</li>
+                                        <li><strong>Filter Persistence:</strong> Some filters remember your last selection</li>
+                                        <li><strong>Theme Switching:</strong> Switch between light/dark mode in some dashboards</li>
+                                        <li><strong>Export to PowerPoint:</strong> Create presentations from dashboard views</li>
+                                    </ol>
+                                    <p><strong>Administrator Customization:</strong></p>
+                                    <ul>
+                                        <li>Dashboard administrators can:</li>
+                                        <li>Add/remove visualizations</li>
+                                        <li>Modify data sources and queries</li>
+                                        <li>Create new calculated measures</li>
+                                        <li>Design custom reports</li>
+                                        <li>Set up automated data refresh schedules</li>
+                                    </ul>
+                                    <p><strong>Note:</strong> Major dashboard changes require Power BI Pro license and proper training.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Section -->
+                <div class="contact-section">
+                    <h3>Still Need Help?</h3>
+                    <p>Can't find what you're looking for? Contact our support team for assistance.</p>
+                    
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email Support</strong>
+                                <p>helpdesk@polytra.be</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Phone Support</strong>
+                                <p>+230 xxxxx xxxxx</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>Support Hours</strong>
+                                <p>Mon-Fri: 8AM-5PM </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sidebar functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is logged in
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            const isLoggedIn = sessionStorage.getItem('isLoggedIn');
+            
+            if (!isLoggedIn || isLoggedIn !== 'true' || !currentUser) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Mobile menu toggle
+            const menuToggle = document.getElementById('menuToggle');
+            const sidebar = document.getElementById('sidebar');
+            
+            if (menuToggle) {
+                menuToggle.addEventListener('click', function() {
+                    sidebar.classList.toggle('open');
+                });
+            }
+
+            // Close sidebar when clicking outside on mobile
+            document.addEventListener('click', function(event) {
+                if (window.innerWidth < 992 && 
+                    !sidebar.contains(event.target) && 
+                    !menuToggle.contains(event.target) &&
+                    sidebar.classList.contains('open')) {
+                    sidebar.classList.remove('open');
+                }
+            });
+
+            // Sidebar logout functionality
+            const sidebarLogoutBtn = document.getElementById('sidebarLogoutBtn');
+            if (sidebarLogoutBtn) {
+                sidebarLogoutBtn.addEventListener('click', function() {
+                    sessionStorage.clear();
+                    window.location.href = 'login.html';
+                });
+            }
+
+            // Navigation functions for sidebar links
+            window.navigateToTab = function(index) {
+                sessionStorage.setItem('selectedTab', index.toString());
+                window.location.href = 'Home.html';
+            };
+
+            // FAQ Functionality
+            initializeFAQ();
+        });
+
+        function initializeFAQ() {
+            // FAQ Accordion functionality
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const faqItem = this.parentElement;
+                    const isActive = faqItem.classList.contains('active');
+                    
+                    // Close all FAQ items
+                    document.querySelectorAll('.faq-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    
+                    // If the clicked item wasn't active, open it
+                    if (!isActive) {
+                        faqItem.classList.add('active');
+                    }
+                });
+            });
+
+            // Category filtering
+            const categoryItems = document.querySelectorAll('.category-item');
+            categoryItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    
+                    // Update active category
+                    categoryItems.forEach(cat => cat.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show relevant FAQ category
+                    document.querySelectorAll('.faq-category').forEach(cat => {
+                        if (cat.getAttribute('data-category') === category) {
+                            cat.style.display = 'block';
+                            cat.classList.add('fade-in');
+                        } else {
+                            cat.style.display = 'none';
+                            cat.classList.remove('fade-in');
+                        }
+                    });
+                    
+                    // Reset all FAQ items to closed state
+                    document.querySelectorAll('.faq-item').forEach(faq => {
+                        faq.classList.remove('active');
+                    });
+                });
+            });
+
+            // Search functionality
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    const question = item.querySelector('.faq-question span').textContent.toLowerCase();
+                    const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                    
+                    if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                        item.style.display = 'block';
+                        // Show parent category
+                        const category = item.closest('.faq-category');
+                        if (category) {
+                            category.style.display = 'block';
+                        }
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+                
+                // If search is empty, show current category
+                if (!searchTerm) {
+                    const activeCategory = document.querySelector('.category-item.active').getAttribute('data-category');
+                    document.querySelectorAll('.faq-category').forEach(cat => {
+                        if (cat.getAttribute('data-category') === activeCategory) {
+                            cat.style.display = 'block';
+                            cat.querySelectorAll('.faq-item').forEach(item => {
+                                item.style.display = 'block';
+                            });
+                        }
+                    });
+                }
+            });
+
+            // Auto-open first FAQ in each category
+            document.querySelectorAll('.faq-category').forEach(category => {
+                const firstFaq = category.querySelector('.faq-item');
+                if (firstFaq) {
+                    firstFaq.classList.add('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

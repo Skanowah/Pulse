@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | POLYTRA AFRICA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0078D4;
+            --primary-dark: #005a9e;
+            --secondary: #2c3e50;
+            --accent: #00b7c3;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --gray: #6c757d;
+            --admin: #6f42c1;
+            --admin-dark: #5a32a3;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            width: 100%;
+            max-width: 1000px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .welcome-section {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .welcome-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .welcome-section p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .form-section {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-container {
+            width: 100%;
+        }
+
+        .form-toggle {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 15px;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .toggle-btn.active {
+            color: var(--primary);
+        }
+
+        .toggle-btn.admin-active {
+            color: var(--admin);
+        }
+
+        .toggle-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        .toggle-btn.admin-active::after {
+            background-color: var(--admin);
+        }
+
+        .form {
+            display: none;
+        }
+
+        .form.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .form-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .form-subtitle {
+            color: var(--gray);
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--secondary);
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.1);
+            outline: none;
+        }
+
+        .admin-form .form-input:focus {
+            border-color: var(--admin);
+            box-shadow: 0 0 0 3px rgba(111, 66, 193, 0.1);
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn i {
+            margin-right: 10px;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-admin {
+            background-color: var(--admin);
+        }
+
+        .btn-admin:hover {
+            background-color: var(--admin-dark);
+        }
+
+        .form-footer {
+            margin-top: 20px;
+            text-align: center;
+            color: var(--gray);
+        }
+
+        .form-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .message.success {
+            background-color: rgba(40, 167, 69, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(40, 167, 69, 0.3);
+        }
+
+        .message.error {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(220, 53, 69, 0.3);
+        }
+
+        .admin-note {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: rgba(111, 66, 193, 0.1);
+            border-left: 4px solid var(--admin);
+            font-size: 0.9rem;
+            color: var(--admin);
+        }
+
+        .admin-note i {
+            margin-right: 5px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                max-width: 500px;
+            }
+            
+            .welcome-section {
+                padding: 30px;
+            }
+            
+            .form-section {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .welcome-section h1 {
+                font-size: 2rem;
+            }
+            
+            .form-title {
+                font-size: 1.5rem;
+            }
+            
+            .toggle-btn {
+                padding: 12px;
+                font-size: 1rem;
+            }
+            
+            .form-toggle {
+                flex-wrap: wrap;
+            }
+            
+            .toggle-btn {
+                flex: 1 0 33%;
+                padding: 10px 5px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="welcome-section">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <h1>POLYTRA AFRICA</h1>
+            <p>Welcome to the Business Intelligence Portal. Access your Power BI dashboards and analytics tools in one centralized location.</p>
+            <div style="margin-top: 30px;">
+                <h3><i class="fas fa-check-circle"></i> Secure Access</h3>
+                <h3><i class="fas fa-check-circle"></i> Real-time Analytics</h3>
+                <h3><i class="fas fa-check-circle"></i> Multi-device Support</h3>
+                <h3><i class="fas fa-check-circle"></i> Admin Dashboard</h3>
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <div class="form-container">
+                <div class="form-toggle">
+                    <button class="toggle-btn active" id="loginToggle">Login</button>
+                    <button class="toggle-btn" id="registerToggle">Register</button>
+                    <button class="toggle-btn" id="adminToggle">Admin</button>
+                </div>
+                
+                <!-- Login Form -->
+                <div class="form active" id="loginForm">
+                    <h2 class="form-title">Welcome Back</h2>
+                    <p class="form-subtitle">Sign in to your account</p>
+                    
+                    <div id="loginMessage" class="message"></div>
+                    
+                    <form id="loginFormElement">
+                        <div class="form-group">
+                            <label class="form-label" for="loginUsername">Username</label>
+                            <div class="input-group">
+                                <input type="text" id="loginUsername" class="form-input" placeholder="Enter your username" required>
+                                <i class="fas fa-user input-icon"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="loginPassword">Password</label>
+                            <div class="input-group">
+                                <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" required>
+                                <i class="fas fa-lock input-icon"></i>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn">
+                            <i class="fas fa-sign-in-alt"></i> Sign In
+                        </button>
+                    </form>
+                    
+                    <div class="form-footer">
+                        <p>Don't have an account? <a href="#" id="showRegister">Register here</a></p>
+                        <p>Admin login? <a href="#" id="showAdmin">Click here</a></p>
+                    </div>
+                </div>
+                
+                <!-- Registration Form -->
+                <div class="form" id="registerForm">
+                    <h2 class="form-title">Create Account</h2>
+                    <p class="form-subtitle">Register for a new account</p>
+                    
+                    <div id="registerMessage" class="message"></div>
+                    
+                    <form id="registerFormElement">
+                        <div class="form-group">
+                            <label class="form-label" for="registerFullName">Full Name</label>
+                            <div class="input-group">
+                                <input type="text" id="registerFullName" class="form-input" placeholder="Enter your full name" required>
+                                <i class="fas fa-user input-icon"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="registerUsername">Username</label>
+                            <div class="input-group">
+                                <input type="text" id="registerUsername" class="form-input" placeholder="Choose a username" required>
+                                <i class="fas fa-at input-icon"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="registerEmail">Email</label>
+                            <div class="input-group">
+                                <input type="email" id="registerEmail" class="form-input" placeholder="Enter your email" required>
+                                <i class="fas fa-envelope input-icon"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="registerPassword">Password</label>
+                            <div class="input-group">
+                                <input type="password" id="registerPassword" class="form-input" placeholder="Create a password" required>
+                                <i class="fas fa-lock input-icon"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="registerConfirmPassword">Confirm Password</label>
+                            <div class="input-group">
+                                <input type="password" id="registerConfirmPassword" class="form-input" placeholder="Confirm your password" required>
+                                <i class="fas fa-lock input-icon"></i>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn">
+                            <i class="fas fa-user-plus"></i> Create Account
+                        </button>
+                    </form>
+                    
+                    <div class="form-footer">
+                        <p>Already have an account? <a href="#" id="showLogin">Sign in here</a></p>
+                        <p>Admin login? <a href="#" id="showAdminFromRegister">Click here</a></p>
+                    </div>
+                </div>
+                
+                <!-- Admin Login Form -->
+                <div class="form" id="adminForm">
+                    <h2 class="form-title">Admin Login</h2>
+                    <p class="form-subtitle">Administrator access only</p>
+                    
+                    <div id="adminMessage" class="message"></div>
+                    
+                    <div class="admin-note">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Only<strong> admin</strong> can access the admin panel.</span>
+                    </div>
+                    
+                    <form id="adminFormElement">
+                        <div class="form-group">
+                            <label class="form-label" for="adminEmail">Email Address</label>
+                            <div class="input-group">
+                                <input type="email" id="adminEmail" class="form-input" placeholder="admin@polytra-africa.admin.com" required>
+                                <i class="fas fa-envelope input-icon"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="adminPassword">Password</label>
+                            <div class="input-group">
+                                <input type="password" id="adminPassword" class="form-input" placeholder="Enter admin password" required>
+                                <i class="fas fa-lock input-icon"></i>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-admin">
+                            <i class="fas fa-key"></i> Admin Login
+                        </button>
+                    </form>
+                    
+                    <div class="form-footer">
+                        <p>Regular user? <a href="#" id="showLoginFromAdmin">User login here</a></p>
+                        <p>Need an account? <a href="#" id="showRegisterFromAdmin">Register here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // Toggle between forms
+    document.getElementById('loginToggle').addEventListener('click', function() {
+        showForm('loginForm');
+        setActiveToggle('loginToggle', 'primary');
+    });
+
+    document.getElementById('registerToggle').addEventListener('click', function() {
+        showForm('registerForm');
+        setActiveToggle('registerToggle', 'primary');
+    });
+
+    document.getElementById('adminToggle').addEventListener('click', function() {
+        showForm('adminForm');
+        setActiveToggle('adminToggle', 'admin');
+    });
+
+    // Navigation from links
+    document.getElementById('showRegister').addEventListener('click', function(e) {
+        e.preventDefault();
+        showForm('registerForm');
+        setActiveToggle('registerToggle', 'primary');
+    });
+
+    document.getElementById('showLogin').addEventListener('click', function(e) {
+        e.preventDefault();
+        showForm('loginForm');
+        setActiveToggle('loginToggle', 'primary');
+    });
+
+    document.getElementById('showAdmin').addEventListener('click', function(e) {
+        e.preventDefault();
+        showForm('adminForm');
+        setActiveToggle('adminToggle', 'admin');
+    });
+
+    document.getElementById('showAdminFromRegister').addEventListener('click', function(e) {
+        e.preventDefault();
+        showForm('adminForm');
+        setActiveToggle('adminToggle', 'admin');
+    });
+
+    document.getElementById('showLoginFromAdmin').addEventListener('click', function(e) {
+        e.preventDefault();
+        showForm('loginForm');
+        setActiveToggle('loginToggle', 'primary');
+    });
+
+    document.getElementById('showRegisterFromAdmin').addEventListener('click', function(e) {
+        e.preventDefault();
+        showForm('registerForm');
+        setActiveToggle('registerToggle', 'primary');
+    });
+
+    function showForm(formId) {
+        document.querySelectorAll('.form').forEach(form => {
+            form.classList.remove('active');
+        });
+        document.getElementById(formId).classList.add('active');
+    }
+
+    function setActiveToggle(toggleId, type = 'primary') {
+        document.querySelectorAll('.toggle-btn').forEach(btn => {
+            btn.classList.remove('active', 'admin-active');
+        });
+        
+        if (type === 'admin') {
+            document.getElementById(toggleId).classList.add('admin-active');
+        } else {
+            document.getElementById(toggleId).classList.add('active');
+        }
+    }
+
+    // Initialize users in localStorage if not exists
+    if (!localStorage.getItem('users')) {
+        const defaultUsers = [
+            { 
+                id: 1, 
+                fullName: 'Admin User', 
+                username: 'admin', 
+                email: 'admin@polytra-africa.admin.com', 
+                password: 'admin123',
+                role: 'admin'
+            },
+            { 
+                id: 2, 
+                fullName: 'John Doe', 
+                username: 'johndoe', 
+                email: 'john@example.com', 
+                password: 'password123',
+                role: 'user'
+            }
+        ];
+        localStorage.setItem('users', JSON.stringify(defaultUsers));
+    }
+
+    // Registration functionality
+    document.getElementById('registerFormElement').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const fullName = document.getElementById('registerFullName').value;
+        const username = document.getElementById('registerUsername').value;
+        const email = document.getElementById('registerEmail').value;
+        const password = document.getElementById('registerPassword').value;
+        const confirmPassword = document.getElementById('registerConfirmPassword').value;
+        
+        const messageDiv = document.getElementById('registerMessage');
+        
+        // Validation
+        if (password !== confirmPassword) {
+            showMessage(messageDiv, 'Passwords do not match!', 'error');
+            return;
+        }
+        
+        if (password.length < 6) {
+            showMessage(messageDiv, 'Password must be at least 6 characters!', 'error');
+            return;
+        }
+        
+        // Check if username already exists
+        const users = JSON.parse(localStorage.getItem('users'));
+        const existingUser = users.find(user => user.username === username);
+        
+        if (existingUser) {
+            showMessage(messageDiv, 'Username already exists!', 'error');
+            return;
+        }
+        
+        // Check if email already exists
+        const existingEmail = users.find(user => user.email === email);
+        if (existingEmail) {
+            showMessage(messageDiv, 'Email already registered!', 'error');
+            return;
+        }
+        
+        // Determine role based on email
+        const role = email.includes('.admin.com') ? 'admin' : 'user';
+        
+        // Create new user
+        const newUser = {
+            id: Date.now(),
+            fullName,
+            username,
+            email,
+            password,
+            role,
+            createdAt: new Date().toISOString()
+        };
+        
+        users.push(newUser);
+        localStorage.setItem('users', JSON.stringify(users));
+        
+        showMessage(messageDiv, 'Registration successful! Logging you in...', 'success');
+        
+        // Automatically log in the user after registration
+        sessionStorage.setItem('currentUser', JSON.stringify(newUser));
+        sessionStorage.setItem('isLoggedIn', 'true');
+        sessionStorage.setItem('userRole', role);
+        
+        // Redirect based on role
+        setTimeout(() => {
+            if (role === 'admin') {
+                window.location.href = 'ManageUser.html';
+            } else {
+                window.location.href = 'Home.html';
+            }
+        }, 1500);
+    });
+
+    // Regular Login functionality
+    document.getElementById('loginFormElement').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const username = document.getElementById('loginUsername').value;
+        const password = document.getElementById('loginPassword').value;
+        
+        const messageDiv = document.getElementById('loginMessage');
+        
+        // Check credentials
+        const users = JSON.parse(localStorage.getItem('users'));
+        const user = users.find(u => u.username === username && u.password === password);
+        
+        if (user) {
+            showMessage(messageDiv, 'Login successful! Redirecting...', 'success');
+            
+            // Store current user in session
+            sessionStorage.setItem('currentUser', JSON.stringify(user));
+            sessionStorage.setItem('isLoggedIn', 'true');
+            sessionStorage.setItem('userRole', user.role || 'user');
+            
+            // Redirect based on role
+            setTimeout(() => {
+                if (user.role === 'admin') {
+                    window.location.href = 'ManageUser.html';
+                } else {
+                    window.location.href = 'Home.html';
+                }
+            }, 1000);
+        } else {
+            showMessage(messageDiv, 'Invalid username or password!', 'error');
+        }
+    });
+
+    // Admin Login functionality
+    document.getElementById('adminFormElement').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const email = document.getElementById('adminEmail').value;
+        const password = document.getElementById('adminPassword').value;
+        
+        const messageDiv = document.getElementById('adminMessage');
+        
+        // Validate admin email format
+        if (!email.includes('.admin.com')) {
+            showMessage(messageDiv, 'Only admin emails are allowed!', 'error');
+            return;
+        }
+        
+        // Check admin credentials
+        const users = JSON.parse(localStorage.getItem('users'));
+        const adminUser = users.find(u => u.email === email && u.password === password);
+        
+        if (adminUser) {
+            // Verify it's actually an admin (email contains .admin.com)
+            if (!adminUser.email.includes('.admin.com')) {
+                showMessage(messageDiv, 'Access denied: Not an admin account!', 'error');
+                return;
+            }
+            
+            showMessage(messageDiv, 'Admin login successful! Redirecting to admin panel...', 'success');
+            
+            // Store admin session
+            sessionStorage.setItem('currentUser', JSON.stringify(adminUser));
+            sessionStorage.setItem('isLoggedIn', 'true');
+            sessionStorage.setItem('userRole', 'admin');
+            
+            // Redirect to admin page
+            setTimeout(() => {
+                window.location.href = 'ManageUser.html';
+            }, 1000);
+        } else {
+            showMessage(messageDiv, 'Invalid admin credentials!', 'error');
+        }
+    });
+
+    // Show message function
+    function showMessage(element, message, type) {
+        element.textContent = message;
+        element.className = `message ${type}`;
+        element.style.display = 'block';
+        
+        setTimeout(() => {
+            element.style.display = 'none';
+        }, 5000);
+    }
+
+    // Check if user is already logged in
+    window.addEventListener('load', function() {
+        const isLoggedIn = sessionStorage.getItem('isLoggedIn');
+        const userRole = sessionStorage.getItem('userRole');
+        
+        if (isLoggedIn === 'true') {
+            if (userRole === 'admin') {
+                window.location.href = 'ManageUser.html';
+            } else {
+                window.location.href = 'Home.html';
+            }
+        }
+    });
+</script>
+</body>
+</html>

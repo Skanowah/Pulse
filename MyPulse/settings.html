@@ -1,0 +1,1067 @@
+settings.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0078D4;
+            --primary-dark: #005a9e;
+            --secondary: #2c3e50;
+            --accent: #00b7c3;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --gray: #6c757d;
+            --transition: all 0.3s ease;
+            --sidebar-width: 280px;
+            --header-height: 70px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            min-height: 100vh;
+            color: var(--secondary);
+            display: flex;
+        }
+
+        /* SIDEBAR STYLES - ADDED */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(to bottom, var(--primary), var(--primary-dark));
+            color: white;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-header h2 {
+            font-weight: 600;
+            font-size: 1.4rem;
+            margin: 0;
+        }
+
+        .sidebar-header p {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        .nav-menu {
+            flex: 1;
+            padding: 20px 0;
+            overflow-y: auto;
+        }
+
+        .nav-item {
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.9);
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+            cursor: pointer;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-left-color: var(--accent);
+        }
+
+        .nav-item i {
+            margin-right: 15px;
+            font-size: 1.1rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .sidebar-footer {
+            padding: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-logout-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            width: 100%;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+
+        .sidebar-logout-btn:hover {
+            background-color: var(--danger);
+        }
+
+        .sidebar-logout-btn i {
+            margin-right: 10px;
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1100;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            width: 40px;
+            height: 40px;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* MAIN CONTENT ADJUSTMENTS */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 20px;
+            transition: var(--transition);
+            width: calc(100% - var(--sidebar-width));
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .settings-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 992px) {
+            .settings-container {
+                grid-template-columns: 1fr;
+            }
+            
+            /* Mobile sidebar adjustments */
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+        }
+
+        .settings-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .settings-card h3 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eaeaea;
+            display: flex;
+            align-items: center;
+        }
+
+        .settings-card h3 i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin-right: 20px;
+        }
+
+        .profile-info h4 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .profile-info p {
+            color: var(--gray);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--secondary);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.1);
+            outline: none;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            cursor: pointer;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .checkbox-group input {
+            margin-right: 10px;
+        }
+
+        .danger-zone {
+            border-left: 4px solid var(--danger);
+        }
+
+        .danger-zone h3 {
+            color: var(--danger);
+        }
+
+        .danger-btn {
+            background-color: var(--danger);
+            color: white;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .danger-btn:hover {
+            background-color: #c82333;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .message.success {
+            background-color: rgba(40, 167, 69, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(40, 167, 69, 0.3);
+        }
+
+        .message.error {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(220, 53, 69, 0.3);
+        }
+
+        .password-strength {
+            height: 5px;
+            border-radius: 5px;
+            margin-top: 5px;
+            background-color: #e9ecef;
+            overflow: hidden;
+        }
+
+        .password-strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: var(--transition);
+        }
+
+        .strength-weak {
+            background-color: var(--danger);
+            width: 33%;
+        }
+
+        .strength-medium {
+            background-color: var(--warning);
+            width: 66%;
+        }
+
+        .strength-strong {
+            background-color: var(--success);
+            width: 100%;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid #eaeaea;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        .btn-secondary {
+            background-color: var(--gray);
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .nav-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-avatar {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .settings-card {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 10px;
+            }
+            
+            .btn {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .modal-body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- SIDEBAR - ADDED -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>MY PULSE</h2>
+            <p>Business Intelligence Portal</p>
+        </div>
+
+        <div class="nav-menu">
+            <a href="Home.html" class="nav-item">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="#" class="nav-item" onclick="navigateToTab(0)">
+                <i class="fas fa-chart-bar"></i> Master Tracking
+            </a>
+            <a href="#" class="nav-item" onclick="navigateToTab(1)">
+                <i class="fas fa-truck"></i> Dashboard KYC
+            </a>
+            <a href="#" class="nav-item" onclick="navigateToTab(2)">
+                <i class="fas fa-shipping-fast"></i> Exports Monitoring
+            </a>
+            <a href="#" class="nav-item" onclick="navigateToTab(3)">
+                <i class="fas fa-file-invoice-dollar"></i> Invoicing
+            </a>
+            <a href="#" class="nav-item" onclick="navigateToTab(4)">
+                <i class="fas fa-route"></i> Tracking vs Transporters
+            </a>
+            <a href="chat.html" class="nav-item">
+                <i class="fas fa-cog"></i> Message
+            </a>
+            <a href="settings.html" class="nav-item active">
+                <i class="fas fa-cog"></i> Settings
+            </a>
+            <a href="help.html" class="nav-item">
+                <i class="fas fa-question-circle"></i> Help & Support
+            </a>
+        </div>
+
+        <div class="sidebar-footer">
+            <button class="sidebar-logout-btn" id="sidebarLogoutBtn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+            <div class="header">
+                <div class="logo">
+                    <i class="fas fa-cog"></i>
+                    <h1>Settings</h1>
+                </div>
+                
+                <div class="nav-buttons">
+                    <a href="Home.html" class="btn btn-outline">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                    <a href="ManageUser.html" class="btn btn-outline" id="manageUsersBtn" style="display: none;">
+                        <i class="fas fa-users"></i> Manage Users
+                    </a>
+                    <a href="login.html" class="btn btn-primary" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+            </div>
+
+            <div id="message" class="message"></div>
+
+            <div class="settings-container">
+                <!-- Profile Settings -->
+                <div class="settings-card">
+                    <h3><i class="fas fa-user"></i> Profile Settings</h3>
+                    
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="profile-info">
+                            <h4 id="profileName">Loading...</h4>
+                            <p id="profileRole">Administrator</p>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="username">Username</label>
+                        <input type="text" id="username" class="form-input" placeholder="Enter username">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email Address</label>
+                        <input type="email" id="email" class="form-input" placeholder="Enter email address">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="fullName">Full Name</label>
+                        <input type="text" id="fullName" class="form-input" placeholder="Enter your full name">
+                    </div>
+                    
+                    <button class="btn btn-primary" id="saveProfileBtn" style="width: 100%;">
+                        <i class="fas fa-save"></i> Save Profile
+                    </button>
+                </div>
+
+                <!-- Password Change -->
+                <div class="settings-card">
+                    <h3><i class="fas fa-lock"></i> Change Password</h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="currentPassword">Current Password</label>
+                        <div class="input-with-icon">
+                            <input type="password" id="currentPassword" class="form-input" placeholder="Enter current password">
+                            <i class="fas fa-eye input-icon" id="toggleCurrentPassword"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="newPassword">New Password</label>
+                        <div class="input-with-icon">
+                            <input type="password" id="newPassword" class="form-input" placeholder="Enter new password">
+                            <i class="fas fa-eye input-icon" id="toggleNewPassword"></i>
+                        </div>
+                        <div class="password-strength">
+                            <div class="password-strength-bar" id="passwordStrength"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="confirmPassword">Confirm New Password</label>
+                        <div class="input-with-icon">
+                            <input type="password" id="confirmPassword" class="form-input" placeholder="Confirm new password">
+                            <i class="fas fa-eye input-icon" id="toggleConfirmPassword"></i>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" id="changePasswordBtn" style="width: 100%;">
+                        <i class="fas fa-key"></i> Change Password
+                    </button>
+                </div>
+
+                <!-- Danger Zone -->
+                <div class="settings-card danger-zone">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Danger Zone</h3>
+                    
+                    <p>Once you delete your account, there is no going back. Please be certain.</p>
+                    
+                    <button class="btn danger-btn" id="deleteAccountBtn">
+                        <i class="fas fa-trash"></i> Delete My Account
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Account Confirmation Modal -->
+    <div class="modal" id="deleteAccountModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Delete Account</h3>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete your account? This action cannot be undone. All your data will be permanently removed.</p>
+                <div class="form-group" style="margin-top: 20px;">
+                    <label class="form-label" for="confirmDelete">Type "DELETE" to confirm</label>
+                    <input type="text" id="confirmDelete" class="form-input" placeholder="Type DELETE here">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelDelete">Cancel</button>
+                <button class="btn danger-btn" id="confirmDeleteBtn">Delete Account</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // SIDEBAR FUNCTIONALITY - ADDED
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const menuToggle = document.getElementById('menuToggle');
+            const sidebar = document.getElementById('sidebar');
+            
+            if (menuToggle) {
+                menuToggle.addEventListener('click', function() {
+                    sidebar.classList.toggle('open');
+                });
+            }
+
+            // Close sidebar when clicking outside on mobile
+            document.addEventListener('click', function(event) {
+                if (window.innerWidth < 992 && 
+                    !sidebar.contains(event.target) && 
+                    !menuToggle.contains(event.target) &&
+                    sidebar.classList.contains('open')) {
+                    sidebar.classList.remove('open');
+                }
+            });
+
+            // Sidebar logout functionality
+            const sidebarLogoutBtn = document.getElementById('sidebarLogoutBtn');
+            if (sidebarLogoutBtn) {
+                sidebarLogoutBtn.addEventListener('click', function() {
+                    sessionStorage.clear();
+                    window.location.href = 'login.html';
+                });
+            }
+
+            // Navigation functions for sidebar links
+            window.navigateToTab = function(index) {
+                sessionStorage.setItem('selectedTab', index.toString());
+                window.location.href = 'Home.html';
+            };
+
+            // YOUR EXISTING SETTINGS SCRIPT - KEEP ALL BELOW AS IS
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            const isLoggedIn = sessionStorage.getItem('isLoggedIn');
+            
+            if (!isLoggedIn || isLoggedIn !== 'true' || !currentUser) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Show Manage Users button only for admin
+            if (currentUser.username === 'admin') {
+                document.getElementById('manageUsersBtn').style.display = 'flex';
+            }
+            
+            // Load user data
+            loadUserData(currentUser);
+        });
+
+        // Load user data into form
+        function loadUserData(user) {
+            document.getElementById('username').value = user.username || '';
+            document.getElementById('email').value = user.email || '';
+            document.getElementById('fullName').value = user.fullName || '';
+            document.getElementById('profileName').textContent = user.fullName || user.username;
+        }
+
+        // Save profile - UPDATED TO PROPERLY UPDATE USER RECORDS
+        document.getElementById('saveProfileBtn').addEventListener('click', function() {
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const fullName = document.getElementById('fullName').value;
+            
+            // Validate inputs
+            if (!username || !email || !fullName) {
+                showMessage('Please fill in all fields!', 'error');
+                return;
+            }
+            
+            // Check if username is already taken by another user
+            const usernameExists = users.some(user => 
+                user.username === username && user.id !== currentUser.id
+            );
+            
+            if (usernameExists) {
+                showMessage('Username already exists! Please choose a different one.', 'error');
+                return;
+            }
+            
+            // Find and update user
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            if (userIndex !== -1) {
+                // Store old username for reference
+                const oldUsername = users[userIndex].username;
+                
+                // Update user data
+                users[userIndex].username = username;
+                users[userIndex].email = email;
+                users[userIndex].fullName = fullName;
+                
+                // Update in localStorage
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                // Update session storage with complete user data
+                const updatedUser = users[userIndex];
+                sessionStorage.setItem('currentUser', JSON.stringify(updatedUser));
+                
+                // Update profile display
+                document.getElementById('profileName').textContent = updatedUser.fullName || updatedUser.username;
+                
+                // If username changed, update any messages or conversations
+                if (oldUsername !== username) {
+                    updateUsernameInMessages(oldUsername, username);
+                }
+                
+                showMessage('Profile updated successfully!', 'success');
+            } else {
+                showMessage('Error updating profile! User not found.', 'error');
+            }
+        });
+
+        // Update username in messages if changed
+        function updateUsernameInMessages(oldUsername, newUsername) {
+            // Update chat messages
+            const chatMessages = JSON.parse(localStorage.getItem('chatMessages')) || [];
+            const updatedChatMessages = chatMessages.map(msg => {
+                if (msg.sender === oldUsername) {
+                    return { ...msg, sender: newUsername };
+                }
+                if (msg.recipient === oldUsername) {
+                    return { ...msg, recipient: newUsername };
+                }
+                return msg;
+            });
+            localStorage.setItem('chatMessages', JSON.stringify(updatedChatMessages));
+            
+            // Update conversations
+            const conversations = JSON.parse(localStorage.getItem('conversations')) || [];
+            const updatedConversations = conversations.map(conv => {
+                if (conv.user1 === oldUsername) {
+                    return { ...conv, user1: newUsername };
+                }
+                if (conv.user2 === oldUsername) {
+                    return { ...conv, user2: newUsername };
+                }
+                return conv;
+            });
+            localStorage.setItem('conversations', JSON.stringify(updatedConversations));
+        }
+
+        // Change password - UPDATED TO PROPERLY UPDATE USER RECORDS
+        document.getElementById('changePasswordBtn').addEventListener('click', function() {
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            
+            // Validate inputs
+            if (!currentPassword || !newPassword || !confirmPassword) {
+                showMessage('Please fill in all password fields!', 'error');
+                return;
+            }
+            
+            // Validate current password
+            if (currentPassword !== currentUser.password) {
+                showMessage('Current password is incorrect!', 'error');
+                return;
+            }
+            
+            // Validate new password
+            if (newPassword.length < 6) {
+                showMessage('New password must be at least 6 characters!', 'error');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                showMessage('New passwords do not match!', 'error');
+                return;
+            }
+            
+            // Update password in users array
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            if (userIndex !== -1) {
+                users[userIndex].password = newPassword;
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                // Update session storage
+                currentUser.password = newPassword;
+                sessionStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                // Clear password fields
+                document.getElementById('currentPassword').value = '';
+                document.getElementById('newPassword').value = '';
+                document.getElementById('confirmPassword').value = '';
+                document.getElementById('passwordStrength').style.width = '0%';
+                
+                showMessage('Password changed successfully!', 'success');
+            } else {
+                showMessage('Error changing password! User not found.', 'error');
+            }
+        });
+
+        // Password strength indicator
+        document.getElementById('newPassword').addEventListener('input', function() {
+            const password = this.value;
+            const strengthBar = document.getElementById('passwordStrength');
+            
+            // Reset
+            strengthBar.className = 'password-strength-bar';
+            
+            if (password.length === 0) {
+                strengthBar.style.width = '0%';
+                return;
+            }
+            
+            // Simple strength calculation
+            let strength = 0;
+            if (password.length >= 6) strength++;
+            if (password.length >= 8) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            
+            // Update strength bar
+            if (strength <= 2) {
+                strengthBar.classList.add('strength-weak');
+            } else if (strength <= 4) {
+                strengthBar.classList.add('strength-medium');
+            } else {
+                strengthBar.classList.add('strength-strong');
+            }
+        });
+
+        // Toggle password visibility
+        document.getElementById('toggleCurrentPassword').addEventListener('click', function() {
+            togglePasswordVisibility('currentPassword', this);
+        });
+        
+        document.getElementById('toggleNewPassword').addEventListener('click', function() {
+            togglePasswordVisibility('newPassword', this);
+        });
+        
+        document.getElementById('toggleConfirmPassword').addEventListener('click', function() {
+            togglePasswordVisibility('confirmPassword', this);
+        });
+        
+        function togglePasswordVisibility(inputId, icon) {
+            const input = document.getElementById(inputId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // Delete account modal
+        document.getElementById('deleteAccountBtn').addEventListener('click', function() {
+            document.getElementById('deleteAccountModal').style.display = 'flex';
+        });
+
+        document.getElementById('closeModal').addEventListener('click', function() {
+            document.getElementById('deleteAccountModal').style.display = 'none';
+        });
+
+        document.getElementById('cancelDelete').addEventListener('click', function() {
+            document.getElementById('deleteAccountModal').style.display = 'none';
+        });
+
+        // Confirm account deletion - UPDATED TO PROPERLY REMOVE USER
+        document.getElementById('confirmDeleteBtn').addEventListener('click', function() {
+            const confirmText = document.getElementById('confirmDelete').value;
+            
+            if (confirmText !== 'DELETE') {
+                showMessage('Please type "DELETE" to confirm account deletion', 'error');
+                return;
+            }
+            
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            
+            // Check if user is trying to delete the last admin account
+            const adminUsers = users.filter(user => user.username === 'admin');
+            if (currentUser.username === 'admin' && adminUsers.length <= 1) {
+                showMessage('Cannot delete the last admin account!', 'error');
+                document.getElementById('deleteAccountModal').style.display = 'none';
+                return;
+            }
+            
+            // Remove user from localStorage
+            const updatedUsers = users.filter(user => user.id !== currentUser.id);
+            localStorage.setItem('users', JSON.stringify(updatedUsers));
+            
+            // Remove user's messages
+            const messages = JSON.parse(localStorage.getItem('chatMessages')) || [];
+            const filteredMessages = messages.filter(msg => 
+                msg.sender !== currentUser.username && msg.recipient !== currentUser.username
+            );
+            localStorage.setItem('chatMessages', JSON.stringify(filteredMessages));
+            
+            // Clear session and redirect
+            sessionStorage.clear();
+            
+            showMessage('Account deleted successfully. Redirecting...', 'success');
+            
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 2000);
+        });
+
+        // Logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            sessionStorage.clear();
+            window.location.href = 'login.html';
+        });
+
+        // Show message function
+        function showMessage(message, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = message;
+            messageDiv.className = `message ${type}`;
+            messageDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+        }
+        
+    </script>
+</body>
+</html>

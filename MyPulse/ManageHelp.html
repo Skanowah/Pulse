@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Content Management | POLYTRA AFRICA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0078D4;
+            --primary-dark: #005a9e;
+            --secondary: #2c3e50;
+            --accent: #00b7c3;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --gray: #6c757d;
+            --sidebar-width: 280px;
+            --header-height: 70px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background-color: #f5f7f9;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Layout */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(to bottom, var(--primary), var(--primary-dark));
+            color: white;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-header h2 {
+            font-weight: 600;
+            font-size: 1.4rem;
+            margin: 0;
+        }
+
+        .sidebar-header p {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        .nav-menu {
+            flex: 1;
+            padding: 20px 0;
+            overflow-y: auto;
+        }
+
+        .nav-item {
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.9);
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-left-color: var(--accent);
+        }
+
+        .nav-item i {
+            margin-right: 15px;
+            font-size: 1.1rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .sidebar-footer {
+            padding: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        .logout-btn:hover {
+            background-color: var(--danger);
+        }
+
+        .logout-btn i {
+            margin-right: 10px;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 30px;
+            transition: var(--transition);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .header h1 {
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 1.8rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+        }
+
+        .btn-warning {
+            background-color: var(--warning);
+            color: var(--dark);
+        }
+
+        .btn-warning:hover {
+            background-color: #e0a800;
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Help Management Styles */
+        .help-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 25px;
+            height: calc(100vh - 200px);
+        }
+
+        .categories-panel {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .categories-panel h3 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eaeaea;
+            display: flex;
+            align-items: center;
+        }
+
+        .categories-panel h3 i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 15px 12px 40px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.1);
+            outline: none;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        .categories-list {
+            flex: 1;
+            overflow-y: auto;
+            border: 1px solid #eaeaea;
+            border-radius: 8px;
+        }
+
+        .category-item {
+            padding: 15px;
+            border-bottom: 1px solid #f1f1f1;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .category-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .category-item.active {
+            background-color: rgba(0, 120, 212, 0.1);
+            border-left: 3px solid var(--primary);
+        }
+
+        .category-info {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+
+        .category-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+            margin-right: 15px;
+        }
+
+        .category-details {
+            flex: 1;
+        }
+
+        .category-name {
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 3px;
+        }
+
+        .category-count {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .category-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .edit-btn {
+            background-color: rgba(0, 120, 212, 0.1);
+            color: var(--primary);
+        }
+
+        .edit-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .delete-btn {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: var(--danger);
+        }
+
+        .delete-btn:hover {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .add-category-btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background-color: rgba(40, 167, 69, 0.1);
+            color: var(--success);
+            border: 1px dashed var(--success);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .add-category-btn:hover {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .content-panel {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-header {
+            padding: 20px;
+            border-bottom: 1px solid #eaeaea;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .content-title {
+            display: flex;
+            align-items: center;
+        }
+
+        .content-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+
+        .content-details h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 5px;
+        }
+
+        .content-status {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+            color: var(--success);
+        }
+
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--success);
+            margin-right: 8px;
+        }
+
+        .faqs-list {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background-color: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .faq-item {
+            background: white;
+            border: 1px solid #eaeaea;
+            border-radius: 10px;
+            padding: 15px;
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .faq-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            color: var(--secondary);
+            flex: 1;
+            font-size: 1rem;
+        }
+
+        .faq-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .faq-answer {
+            color: var(--gray);
+            line-height: 1.5;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .faq-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 10px;
+            border-top: 1px solid #f1f1f1;
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .faq-order {
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        .content-input-area {
+            padding: 20px;
+            border-top: 1px solid #eaeaea;
+        }
+
+        .input-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .faq-input {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+
+        .faq-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .add-faq-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .add-faq-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .update-faq-btn {
+            background-color: var(--warning);
+            color: var(--dark);
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-weight: 500;
+            flex: 1;
+            display: none;
+        }
+
+        .update-faq-btn:hover {
+            background-color: #e0a800;
+        }
+
+        .cancel-faq-btn {
+            background-color: var(--gray);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-weight: 500;
+            flex: 1;
+            display: none;
+        }
+
+        .cancel-faq-btn:hover {
+            background-color: #5a6268;
+        }
+
+        .no-category {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px;
+            color: var(--gray);
+        }
+
+        .no-category i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .no-category h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .no-category p {
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--secondary);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.1);
+            outline: none;
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            background-color: white;
+        }
+
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid #eaeaea;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        .btn-secondary {
+            background-color: var(--gray);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        /* Message Styles */
+        .message {
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            display: none;
+        }
+
+        .message.success {
+            background-color: rgba(40, 167, 69, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(40, 167, 69, 0.3);
+        }
+
+        .message.error {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(220, 53, 69, 0.3);
+        }
+
+        .message.warning {
+            background-color: rgba(255, 193, 7, 0.1);
+            color: #856404;
+            border: 1px solid rgba(255, 193, 7, 0.3);
+        }
+
+        .close-message {
+            background: none;
+            border: none;
+            color: inherit;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1100;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            width: 40px;
+            height: 40px;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .help-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .main-content {
+                padding: 15px;
+            }
+            
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .header-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .btn {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .category-actions {
+                flex-direction: column;
+            }
+            
+            .action-btn {
+                width: 28px;
+                height: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>POLYTRA AFRICA</h2>
+                <p>Help Content Management</p>
+            </div>
+
+            <div class="nav-menu">
+                <a href="ManageUser.html" class="nav-item">
+                    <i class="fas fa-users"></i> Manage Users
+                </a>
+                <a href="message.html" class="nav-item">
+                    <i class="fas fa-comments"></i> Messages
+                </a>
+                <a href="ManageHelp.html" class="nav-item active">
+                    <i class="fas fa-question-circle"></i> Manage Help
+                </a>
+            </div>
+
+            <div class="sidebar-footer">
+                <a href="#" class="logout-btn" id="logoutButton">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+
+        <!-- Main content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>📚 Help Content Management</h1>
+                <div class="header-actions">
+                    <button class="btn btn-warning" id="previewBtn">
+                        <i class="fas fa-eye"></i> Preview Changes
+                    </button>
+                    <button class="btn btn-success" id="refreshBtn">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+            </div>
+
+            <div id="message" class="message">
+                <span id="messageText"></span>
+                <button class="close-message" onclick="hideMessage()">&times;</button>
+            </div>
+
+            <div class="help-container">
+                <!-- Categories Panel -->
+                <div class="categories-panel">
+                    <h3><i class="fas fa-list"></i> Categories</h3>
+                    
+                    <div class="search-box">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="searchCategories" class="search-input" placeholder="Search categories...">
+                    </div>
+
+                    <div class="categories-list" id="categoriesList">
+                        <!-- Categories will be populated here -->
+                    </div>
+
+                    <button class="add-category-btn" id="addCategoryBtn">
+                        <i class="fas fa-plus"></i> Add New Category
+                    </button>
+                </div>
+
+                <!-- Content Panel -->
+                <div class="content-panel">
+                    <div class="no-category" id="noCategory">
+                        <i class="fas fa-question-circle"></i>
+                        <h3>Select a Category</h3>
+                        <p>Choose a category from the left panel to manage its FAQs</p>
+                        <p style="font-size: 0.9rem; color: var(--primary); margin-top: 10px;">
+                            Or create a new category to get started
+                        </p>
+                    </div>
+
+                    <div class="active-category" id="activeCategory" style="display: none;">
+                        <div class="content-header">
+                            <div class="content-title">
+                                <div class="content-icon" id="contentIcon">
+                                    <i class="fas fa-question-circle"></i>
+                                </div>
+                                <div class="content-details">
+                                    <h3 id="contentName">Category Name</h3>
+                                    <div class="content-status">
+                                        <div class="status-indicator"></div>
+                                        <span id="faqCount">0 FAQs</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="header-actions">
+                                <button class="btn btn-outline" id="editCategoryBtn">
+                                    <i class="fas fa-edit"></i> Edit Category
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="faqs-list" id="faqsList">
+                            <!-- FAQs will be populated here -->
+                        </div>
+
+                        <div class="content-input-area">
+                            <div class="input-container">
+                                <input type="text" class="faq-input" id="faqQuestionInput" placeholder="Enter FAQ question...">
+                                <textarea class="faq-input faq-textarea" id="faqAnswerInput" placeholder="Enter detailed answer..."></textarea>
+                                
+                                <div class="button-container">
+                                    <button class="add-faq-btn" id="addFaqBtn">
+                                        <i class="fas fa-plus"></i> Add FAQ
+                                    </button>
+                                    <button class="update-faq-btn" id="updateFaqBtn">
+                                        <i class="fas fa-save"></i> Update FAQ
+                                    </button>
+                                    <button class="cancel-faq-btn" id="cancelFaqBtn">
+                                        <i class="fas fa-times"></i> Cancel
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Modal -->
+    <div class="modal" id="categoryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add New Category</h3>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="categoryForm">
+                    <input type="hidden" id="categoryId">
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="categoryNameInput">Category Name *</label>
+                        <input type="text" id="categoryNameInput" class="form-input" placeholder="e.g., Getting Started" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="categoryIconSelect">Icon *</label>
+                        <select id="categoryIconSelect" class="form-select" required>
+                            <option value="fa-rocket">🚀 Rocket</option>
+                            <option value="fa-user">👤 User</option>
+                            <option value="fa-chart-line">📈 Chart</option>
+                            <option value="fa-tools">🛠️ Tools</option>
+                            <option value="fa-shield-alt">🛡️ Security</option>
+                            <option value="fa-chart-bar">📊 Analytics</option>
+                            <option value="fa-question-circle">❓ Help</option>
+                            <option value="fa-cog">⚙️ Settings</option>
+                            <option value="fa-lock">🔒 Security</option>
+                            <option value="fa-home">🏠 Home</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="categoryDescription">Description</label>
+                        <input type="text" id="categoryDescription" class="form-input" placeholder="Brief description of this category">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="categoryOrder">Display Order</label>
+                        <input type="number" id="categoryOrder" class="form-input" min="1" value="1">
+                        <small>Lower numbers appear first</small>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelCategory">Cancel</button>
+                <button class="btn btn-primary" id="saveCategory">Save Category</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirm Deletion</h3>
+                <button class="close-btn" id="closeDeleteModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="deleteMessage">Are you sure you want to delete this item? This action cannot be undone.</p>
+                <p><strong id="deleteItemName"></strong></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelDelete">Cancel</button>
+                <button class="btn btn-danger" id="confirmDelete">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentUser = null;
+        let categories = [];
+        let faqs = [];
+        let currentCategory = null;
+        let editingFaq = null;
+        let editingCategory = null;
+
+        // Check admin access and initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is logged in
+            const userData = sessionStorage.getItem('currentUser');
+            const isLoggedIn = sessionStorage.getItem('isLoggedIn');
+            
+            if (!isLoggedIn || isLoggedIn !== 'true' || !userData) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            currentUser = JSON.parse(userData);
+            
+            // Check if user is admin
+            if (currentUser.username !== 'shaheenah') {
+                showMessage('Access denied. Admin privileges required.', 'error');
+                setTimeout(() => {
+                    window.location.href = 'help.html';
+                }, 2000);
+                return;
+            }
+
+            // Initialize sidebar
+            initializeSidebar();
+
+            // Load initial data
+            loadCategories();
+            loadFAQs();
+
+            // Initialize event listeners
+            initializeEventListeners();
+        });
+
+        function initializeSidebar() {
+            // Mobile menu toggle
+            document.getElementById('menuToggle').addEventListener('click', function() {
+                document.getElementById('sidebar').classList.toggle('open');
+            });
+
+            // Close sidebar when clicking outside on mobile
+            document.addEventListener('click', function(event) {
+                const sidebar = document.getElementById('sidebar');
+                const menuToggle = document.getElementById('menuToggle');
+                
+                if (window.innerWidth < 992 && 
+                    !sidebar.contains(event.target) && 
+                    !menuToggle.contains(event.target) &&
+                    sidebar.classList.contains('open')) {
+                    sidebar.classList.remove('open');
+                }
+            });
+
+            // Logout functionality
+            document.getElementById('logoutButton').addEventListener('click', function(e) {
+                e.preventDefault();
+                sessionStorage.clear();
+                window.location.href = 'login.html';
+            });
+
+            // View Help button opens in new tab
+            document.getElementById('viewHelpBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                window.open('help.html', '_blank');
+            });
+        }
+
+        function initializeEventListeners() {
+            // Refresh button
+            document.getElementById('refreshBtn').addEventListener('click', function() {
+                loadCategories();
+                loadFAQs();
+                showMessage('Data refreshed!', 'success');
+            });
+
+            // Preview button
+            document.getElementById('previewBtn').addEventListener('click', function() {
+                window.open('help.html', '_blank');
+            });
+
+            // Add category button
+            document.getElementById('addCategoryBtn').addEventListener('click', openCategoryModal);
+
+            // Search categories
+            document.getElementById('searchCategories').addEventListener('input', filterCategories);
+
+            // Edit category button
+            document.getElementById('editCategoryBtn').addEventListener('click', editCategory);
+
+            // FAQ buttons
+            document.getElementById('addFaqBtn').addEventListener('click', addFAQ);
+            document.getElementById('updateFaqBtn').addEventListener('click', updateFAQ);
+            document.getElementById('cancelFaqBtn').addEventListener('click', cancelEditFAQ);
+
+            // Modal controls
+            document.getElementById('closeModal').addEventListener('click', closeCategoryModal);
+            document.getElementById('cancelCategory').addEventListener('click', closeCategoryModal);
+            document.getElementById('saveCategory').addEventListener('click', saveCategory);
+
+            // Delete modal controls
+            document.getElementById('closeDeleteModal').addEventListener('click', closeDeleteModal);
+            document.getElementById('cancelDelete').addEventListener('click', closeDeleteModal);
+            document.getElementById('confirmDelete').addEventListener('click', confirmDelete);
+        }
+
+        // Load categories from localStorage
+        function loadCategories() {
+            const savedCategories = localStorage.getItem('helpCategories');
+            if (savedCategories) {
+                categories = JSON.parse(savedCategories);
+            } else {
+                // Default categories matching help.html structure
+                categories = [
+                    { 
+                        id: 'getting-started', 
+                        name: 'Getting Started', 
+                        icon: 'fa-rocket', 
+                        description: 'Basic setup and navigation',
+                        order: 1,
+                        createdAt: new Date().toISOString(),
+                        updatedAt: new Date().toISOString()
+                    },
+                    { 
+                        id: 'account', 
+                        name: 'Account Management', 
+                        icon: 'fa-user', 
+                        description: 'User accounts and settings',
+                        order: 2,
+                        createdAt: new Date().toISOString(),
+                        updatedAt: new Date().toISOString()
+                    },
+                    { 
+                        id: 'dashboard', 
+                        name: 'Dashboard Usage', 
+                        icon: 'fa-chart-line', 
+                        description: 'Using Power BI dashboards',
+                        order: 3,
+                        createdAt: new Date().toISOString(),
+                        updatedAt: new Date().toISOString()
+                    },
+                    { 
+                        id: 'troubleshooting', 
+                        name: 'Troubleshooting', 
+                        icon: 'fa-tools', 
+                        description: 'Common issues and solutions',
+                        order: 4,
+                        createdAt: new Date().toISOString(),
+                        updatedAt: new Date().toISOString()
+                    },
+                    { 
+                        id: 'security', 
+                        name: 'Security & Privacy', 
+                        icon: 'fa-shield-alt', 
+                        description: 'Security features and privacy',
+                        order: 5,
+                        createdAt: new Date().toISOString(),
+                        updatedAt: new Date().toISOString()
+                    },
+                    { 
+                        id: 'powerbi', 
+                        name: 'Power BI Features', 
+                        icon: 'fa-chart-bar', 
+                        description: 'Advanced Power BI functionality',
+                        order: 6,
+                        createdAt: new Date().toISOString(),
+                        updatedAt: new Date().toISOString()
+                    }
+                ];
+                localStorage.setItem('helpCategories', JSON.stringify(categories));
+            }
+            
+            displayCategories();
+        }
+
+        // Display categories in the panel
+        function displayCategories() {
+            const categoriesList = document.getElementById('categoriesList');
+            
+            if (categories.length === 0) {
+                categoriesList.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: var(--gray);">
+                        <i class="fas fa-list" style="font-size: 3rem; margin-bottom: 15px; opacity: 0.5;"></i>
+                        <p>No categories yet</p>
+                        <p style="font-size: 0.9rem; margin-top: 10px;">Click "Add New Category" to create one</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Sort by order
+            categories.sort((a, b) => a.order - b.order);
+            
+            categoriesList.innerHTML = '';
+            
+            categories.forEach(category => {
+                // Count FAQs in this category
+                const categoryFAQs = faqs.filter(faq => faq.category === category.id);
+                
+                const categoryDiv = document.createElement('div');
+                categoryDiv.className = `category-item ${currentCategory === category.id ? 'active' : ''}`;
+                categoryDiv.dataset.categoryId = category.id;
+                
+                categoryDiv.innerHTML = `
+                    <div class="category-info">
+                        <div class="category-icon">
+                            <i class="fas ${category.icon}"></i>
+                        </div>
+                        <div class="category-details">
+                            <div class="category-name">${category.name}</div>
+                            <div class="category-count">${categoryFAQs.length} FAQs</div>
+                        </div>
+                    </div>
+                    <div class="category-actions">
+                        <button class="action-btn edit-btn" data-category-id="${category.id}" title="Edit Category">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn delete-btn" data-category-id="${category.id}" title="Delete Category">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                categoryDiv.addEventListener('click', function(e) {
+                    if (!e.target.closest('.category-actions')) {
+                        loadCategory(category.id);
+                    }
+                });
+                
+                // Add event listeners to action buttons
+                const editBtn = categoryDiv.querySelector('.edit-btn');
+                const deleteBtn = categoryDiv.querySelector('.delete-btn');
+                
+                editBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    editCategoryModal(category.id);
+                });
+                
+                deleteBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    confirmCategoryDelete(category.id, category.name);
+                });
+                
+                categoriesList.appendChild(categoryDiv);
+            });
+        }
+
+        // Filter categories
+        function filterCategories() {
+            const searchTerm = document.getElementById('searchCategories').value.toLowerCase();
+            const categoryItems = document.querySelectorAll('.category-item');
+            
+            categoryItems.forEach(item => {
+                const categoryName = item.querySelector('.category-name').textContent.toLowerCase();
+                if (categoryName.includes(searchTerm)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Load category and its FAQs
+        function loadCategory(categoryId) {
+            const category = categories.find(c => c.id === categoryId);
+            if (!category) return;
+            
+            currentCategory = categoryId;
+            
+            // Update UI
+            document.getElementById('noCategory').style.display = 'none';
+            document.getElementById('activeCategory').style.display = 'block';
+            
+            // Update category info
+            document.getElementById('contentIcon').innerHTML = `<i class="fas ${category.icon}"></i>`;
+            document.getElementById('contentName').textContent = category.name;
+            
+            // Update active state in list
+            document.querySelectorAll('.category-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.dataset.categoryId === categoryId) {
+                    item.classList.add('active');
+                }
+            });
+            
+            // Load FAQs for this category
+            displayFAQs(categoryId);
+        }
+
+        // Load FAQs from localStorage
+        function loadFAQs() {
+            const savedFAQs = localStorage.getItem('helpFAQs');
+            if (savedFAQs) {
+                faqs = JSON.parse(savedFAQs);
+            } else {
+                // Default FAQs matching help.html
+                faqs = [
+                    {
+                        id: 1,
+                        category: 'getting-started',
+                        question: 'How do I log in to the dashboard?',
+                        answer: '<p>To log in to your POLYTRA dashboard:</p><ol class="step-list"><li>Navigate to the login page</li><li>Enter your username (provided by your administrator)</li><li>Enter your password (initial password will be provided by IT department)</li><li>Click the "Login" button</li><li>For first-time login, you\'ll be prompted to change your password</li></ol><p><strong>Note:</strong> If you\'ve forgotten your password, contact your system administrator for a reset.</p>',
+                        order: 1,
+                        tags: ['login', 'authentication'],
+                        createdAt: new Date().toISOString(),
+                        updatedAt: new Date().toISOString()
+                    },
+                    {
+                        id: 2,
+                        category: 'getting-started',
+                        question: 'What are the system requirements?',
+                        answer: '<p>For optimal performance, ensure your system meets these requirements:</p><ul><li><strong>Browser:</strong> Chrome 80+, Firefox 75+, Safari 13+, Edge 80+</li><li><strong>Internet Speed:</strong> Minimum 5 Mbps for Power BI dashboards</li><li><strong>Screen Resolution:</strong> 1366x768 or higher recommended</li><li><strong>JavaScript:</strong> Must be enabled in browser settings</li><li><strong>Cookies:</strong> Must be enabled for session management</li></ul><p><strong>Pro Tip:</strong> For best experience with Power BI dashboards, use Google Chrome.</p>',
+                        order: 2,
+                        tags: ['system', 'requirements'],
+                        createdAt: new Date().toISOString(),
+                        updatedAt: new Date().toISOString()
+                    },
+                    {
+                        id: 3,
+                        category: 'account',
+                        question: 'How do I change my username?',
+                        answer: '<p>To change your username:</p><ol class="step-list"><li>Go to Settings (click the settings icon in sidebar or top navigation)</li><li>Navigate to the "Profile Settings" section</li><li>Edit the "Username" field</li><li>Click "Save Profile" to apply changes</li></ol><p><strong>Important:</strong> Your username must be unique and cannot be already taken by another user. Changing your username will update it across all messages and conversations.</p>',
+                        order: 1,
+                        tags: ['username', 'account'],
+                        createdAt: new Date().toISOString(),
+                        updatedAt: new Date().toISOString()
+                    },
+                    {
+                        id: 4,
+                        category: 'account',
+                        question: 'How do I reset or change my password?',
+                        answer: '<p>To change your password:</p><ol class="step-list"><li>Go to Settings → "Change Password" section</li><li>Enter your current password</li><li>Enter your new password (minimum 6 characters)</li><li>Confirm your new password</li><li>Click "Change Password"</li></ol><p><strong>Password Requirements:</strong></p><ul><li>Minimum 6 characters</li><li>Recommended to include uppercase letters</li><li>Recommended to include numbers</li><li>Recommended to include special characters</li></ul><p><strong>Note:</strong> If you\'ve forgotten your password, contact your system administrator.</p>',
+                        order: 2,
+                        tags: ['password', 'security'],
+                        createdAt: new Date().toISOString(),
+                        updatedAt: new Date().toISOString()
+                    }
+                ];
+                localStorage.setItem('helpFAQs', JSON.stringify(faqs));
+            }
+            
+            // Update FAQ count for each category
+            if (currentCategory) {
+                displayFAQs(currentCategory);
+            }
+        }
+
+        // Display FAQs for a category
+        function displayFAQs(categoryId) {
+            const faqsList = document.getElementById('faqsList');
+            const categoryFAQs = faqs
+                .filter(faq => faq.category === categoryId)
+                .sort((a, b) => a.order - b.order);
+            
+            // Update FAQ count
+            document.getElementById('faqCount').textContent = `${categoryFAQs.length} FAQs`;
+            
+            if (categoryFAQs.length === 0) {
+                faqsList.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: var(--gray);">
+                        <i class="fas fa-question-circle" style="font-size: 3rem; margin-bottom: 15px; opacity: 0.5;"></i>
+                        <p>No FAQs in this category yet</p>
+                        <p style="font-size: 0.9rem; margin-top: 10px;">Add FAQs using the form below</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            faqsList.innerHTML = '';
+            
+            categoryFAQs.forEach(faq => {
+                const faqDiv = document.createElement('div');
+                faqDiv.className = 'faq-item';
+                faqDiv.dataset.faqId = faq.id;
+                
+                // Truncate answer for preview (remove HTML tags)
+                const plainAnswer = faq.answer.replace(/<[^>]*>/g, '');
+                const answerPreview = plainAnswer.length > 100 
+                    ? plainAnswer.substring(0, 100) + '...' 
+                    : plainAnswer;
+                
+                faqDiv.innerHTML = `
+                    <div class="faq-header">
+                        <div class="faq-question">${faq.question}</div>
+                        <div class="faq-actions">
+                            <button class="action-btn edit-btn" data-faq-id="${faq.id}" title="Edit FAQ">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn delete-btn" data-faq-id="${faq.id}" title="Delete FAQ">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="faq-answer">${answerPreview}</div>
+                    <div class="faq-meta">
+                        <span class="faq-order">Order: ${faq.order}</span>
+                        <span>Last updated: ${formatDate(faq.updatedAt)}</span>
+                    </div>
+                `;
+                
+                // Add event listeners
+                const editBtn = faqDiv.querySelector('.edit-btn');
+                const deleteBtn = faqDiv.querySelector('.delete-btn');
+                
+                editBtn.addEventListener('click', function() {
+                    editFAQ(faq.id);
+                });
+                
+                deleteBtn.addEventListener('click', function() {
+                    confirmFAQDelete(faq.id, faq.question);
+                });
+                
+                faqsList.appendChild(faqDiv);
+            });
+        }
+
+        // Add new FAQ
+        function addFAQ() {
+            const question = document.getElementById('faqQuestionInput').value.trim();
+            const answer = document.getElementById('faqAnswerInput').value.trim();
+            
+            if (!question || !answer) {
+                showMessage('Please fill in both question and answer!', 'error');
+                return;
+            }
+            
+            if (!currentCategory) {
+                showMessage('Please select a category first!', 'error');
+                return;
+            }
+            
+            // Format answer with HTML for help.html
+            const formattedAnswer = formatAnswerHTML(answer);
+            
+            // Create new FAQ
+            const newFAQ = {
+                id: Date.now(),
+                category: currentCategory,
+                question: question,
+                answer: formattedAnswer,
+                order: faqs.filter(f => f.category === currentCategory).length + 1,
+                tags: [],
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+            };
+            
+            // Add to array and save
+            faqs.push(newFAQ);
+            saveAllData();
+            
+            // Clear inputs
+            document.getElementById('faqQuestionInput').value = '';
+            document.getElementById('faqAnswerInput').value = '';
+            
+            // Refresh display
+            displayFAQs(currentCategory);
+            
+            // Update category count
+            updateCategoryCount(currentCategory);
+            
+            showMessage('FAQ added successfully! Changes are live on help page.', 'success');
+        }
+
+        // Edit FAQ
+        function editFAQ(faqId) {
+            const faq = faqs.find(f => f.id === faqId);
+            if (!faq) return;
+            
+            editingFaq = faq;
+            
+            // Fill form (convert HTML to plain text for editing)
+            document.getElementById('faqQuestionInput').value = faq.question;
+            document.getElementById('faqAnswerInput').value = faq.answer.replace(/<[^>]*>/g, '');
+            
+            // Switch button states
+            document.getElementById('addFaqBtn').style.display = 'none';
+            document.getElementById('updateFaqBtn').style.display = 'block';
+            document.getElementById('cancelFaqBtn').style.display = 'block';
+            
+            // Scroll to form
+            document.getElementById('faqQuestionInput').focus();
+        }
+
+        // Update FAQ
+        function updateFAQ() {
+            if (!editingFaq) return;
+            
+            const question = document.getElementById('faqQuestionInput').value.trim();
+            const answer = document.getElementById('faqAnswerInput').value.trim();
+            
+            if (!question || !answer) {
+                showMessage('Please fill in both question and answer!', 'error');
+                return;
+            }
+            
+            // Format answer with HTML
+            const formattedAnswer = formatAnswerHTML(answer);
+            
+            // Update FAQ
+            editingFaq.question = question;
+            editingFaq.answer = formattedAnswer;
+            editingFaq.updatedAt = new Date().toISOString();
+            
+            // Save all data (updates both localStorage and help.html)
+            saveAllData();
+            
+            // Reset form
+            cancelEditFAQ();
+            
+            // Refresh display
+            displayFAQs(currentCategory);
+            
+            showMessage('FAQ updated successfully! Changes are live on help page.', 'success');
+        }
+
+        // Format answer HTML for help.html
+        function formatAnswerHTML(answerText) {
+            // Convert plain text to HTML with paragraphs and lists
+            let html = answerText;
+            
+            // Convert numbered lists
+            html = html.replace(/(\d+)\.\s+(.+)/g, '<li>$2</li>');
+            
+            // Convert bullet points
+            html = html.replace(/•\s+(.+)/g, '<li>$1</li>');
+            html = html.replace(/\*\s+(.+)/g, '<li>$1</li>');
+            
+            // Convert lines starting with dash
+            html = html.replace(/-\s+(.+)/g, '<li>$1</li>');
+            
+            // Wrap lists
+            if (html.includes('<li>')) {
+                html = '<ol class="step-list">' + html + '</ol>';
+            }
+            
+            // Convert strong text
+            html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+            
+            // Wrap in paragraph if no HTML tags
+            if (!html.includes('<') || html.startsWith('<li>')) {
+                html = '<p>' + html + '</p>';
+            }
+            
+            return html;
+        }
+
+        // Save all data to localStorage and update help.html structure
+        function saveAllData() {
+            // Save to localStorage
+            localStorage.setItem('helpCategories', JSON.stringify(categories));
+            localStorage.setItem('helpFAQs', JSON.stringify(faqs));
+            
+            // Update help.html data structure
+            updateHelpHTMLData();
+        }
+
+        // Update help.html data structure in localStorage
+        function updateHelpHTMLData() {
+            // Structure data for help.html
+            const helpData = {
+                categories: categories.map(cat => ({
+                    id: cat.id,
+                    name: cat.name,
+                    icon: cat.icon,
+                    description: cat.description || '',
+                    order: cat.order
+                })),
+                faqs: faqs.map(faq => ({
+                    id: faq.id,
+                    category: faq.category,
+                    question: faq.question,
+                    answer: faq.answer,
+                    order: faq.order,
+                    tags: faq.tags || []
+                })),
+                lastUpdated: new Date().toISOString(),
+                updatedBy: currentUser.username
+            };
+            
+            // Store in localStorage for help.html to use
+            localStorage.setItem('helpPageData', JSON.stringify(helpData));
+            
+            // Also store individual items for backward compatibility
+            localStorage.setItem('helpCategories', JSON.stringify(categories));
+            localStorage.setItem('helpFAQs', JSON.stringify(faqs));
+        }
+
+        // Cancel FAQ editing
+        function cancelEditFAQ() {
+            editingFaq = null;
+            
+            // Clear form
+            document.getElementById('faqQuestionInput').value = '';
+            document.getElementById('faqAnswerInput').value = '';
+            
+            // Switch button states
+            document.getElementById('addFaqBtn').style.display = 'block';
+            document.getElementById('updateFaqBtn').style.display = 'none';
+            document.getElementById('cancelFaqBtn').style.display = 'none';
+        }
+
+        // Edit Category Modal
+        function editCategoryModal(categoryId) {
+            const category = categories.find(c => c.id === categoryId);
+            if (!category) return;
+            
+            editingCategory = category;
+            
+            // Fill form
+            document.getElementById('categoryId').value = category.id;
+            document.getElementById('categoryNameInput').value = category.name;
+            document.getElementById('categoryIconSelect').value = category.icon;
+            document.getElementById('categoryDescription').value = category.description || '';
+            document.getElementById('categoryOrder').value = category.order || 1;
+            
+            // Update modal title
+            document.getElementById('modalTitle').textContent = 'Edit Category';
+            
+            // Open modal
+            document.getElementById('categoryModal').style.display = 'flex';
+        }
+
+        // Save Category
+        function saveCategory() {
+            const categoryId = document.getElementById('categoryId').value;
+            const name = document.getElementById('categoryNameInput').value.trim();
+            const icon = document.getElementById('categoryIconSelect').value;
+            const description = document.getElementById('categoryDescription').value.trim();
+            const order = parseInt(document.getElementById('categoryOrder').value);
+            
+            if (!name) {
+                showMessage('Please enter a category name!', 'error');
+                return;
+            }
+            
+            const now = new Date().toISOString();
+            
+            if (editingCategory) {
+                // Update existing category
+                editingCategory.name = name;
+                editingCategory.icon = icon;
+                editingCategory.description = description;
+                editingCategory.order = order;
+                editingCategory.updatedAt = now;
+                
+                showMessage('Category updated successfully! Changes are live on help page.', 'success');
+            } else {
+                // Create new category
+                const newCategory = {
+                    id: categoryId || generateCategoryId(name),
+                    name: name,
+                    icon: icon,
+                    description: description,
+                    order: order,
+                    createdAt: now,
+                    updatedAt: now
+                };
+                
+                categories.push(newCategory);
+                showMessage('Category added successfully! Changes are live on help page.', 'success');
+            }
+            
+            // Save all data and update help.html
+            saveAllData();
+            displayCategories();
+            closeCategoryModal();
+            
+            // If this is a new category and we were on "no category" screen, load it
+            if (!editingCategory && document.getElementById('noCategory').style.display !== 'none') {
+                const newCategoryId = categoryId || generateCategoryId(name);
+                loadCategory(newCategoryId);
+            }
+        }
+
+        // Update category count display
+        function updateCategoryCount(categoryId) {
+            const categoryItem = document.querySelector(`.category-item[data-category-id="${categoryId}"]`);
+            if (categoryItem) {
+                const categoryFAQs = faqs.filter(faq => faq.category === categoryId);
+                const countDiv = categoryItem.querySelector('.category-count');
+                countDiv.textContent = `${categoryFAQs.length} FAQs`;
+            }
+        }
+
+        // Delete confirmation
+        function confirmCategoryDelete(categoryId, categoryName) {
+            // Check if category has FAQs
+            const categoryFAQs = faqs.filter(faq => faq.category === categoryId);
+            
+            let message = 'Are you sure you want to delete this category?';
+            if (categoryFAQs.length > 0) {
+                message += ` This will also delete ${categoryFAQs.length} FAQs in this category.`;
+            }
+            
+            document.getElementById('deleteMessage').textContent = message;
+            document.getElementById('deleteItemName').textContent = categoryName;
+            
+            // Store data for deletion
+            window.deleteData = {
+                type: 'category',
+                id: categoryId,
+                name: categoryName
+            };
+            
+            document.getElementById('deleteModal').style.display = 'flex';
+        }
+
+        function confirmFAQDelete(faqId, faqQuestion) {
+            document.getElementById('deleteMessage').textContent = 'Are you sure you want to delete this FAQ?';
+            document.getElementById('deleteItemName').textContent = faqQuestion;
+            
+            // Store data for deletion
+            window.deleteData = {
+                type: 'faq',
+                id: faqId,
+                name: faqQuestion
+            };
+            
+            document.getElementById('deleteModal').style.display = 'flex';
+        }
+
+        function confirmDelete() {
+            if (!window.deleteData) return;
+            
+            const { type, id } = window.deleteData;
+            
+            if (type === 'category') {
+                // Delete category and its FAQs
+                categories = categories.filter(c => c.id !== id);
+                faqs = faqs.filter(f => f.category !== id);
+                
+                // Save changes and update help.html
+                saveAllData();
+                
+                // Update UI
+                displayCategories();
+                
+                // If this was the current category, show "no category" screen
+                if (currentCategory === id) {
+                    currentCategory = null;
+                    document.getElementById('noCategory').style.display = 'flex';
+                    document.getElementById('activeCategory').style.display = 'none';
+                }
+                
+                showMessage('Category deleted successfully! Changes are live on help page.', 'success');
+            } else if (type === 'faq') {
+                // Delete FAQ
+                faqs = faqs.filter(f => f.id !== id);
+                
+                // Save changes and update help.html
+                saveAllData();
+                
+                // Update display if on current category
+                if (currentCategory) {
+                    displayFAQs(currentCategory);
+                    updateCategoryCount(currentCategory);
+                }
+                
+                showMessage('FAQ deleted successfully! Changes are live on help page.', 'success');
+            }
+            
+            closeDeleteModal();
+        }
+
+        // Modal controls
+        function openCategoryModal() {
+            editingCategory = null;
+            document.getElementById('modalTitle').textContent = 'Add New Category';
+            document.getElementById('categoryForm').reset();
+            document.getElementById('categoryId').value = '';
+            document.getElementById('categoryModal').style.display = 'flex';
+        }
+
+        function closeCategoryModal() {
+            editingCategory = null;
+            document.getElementById('categoryModal').style.display = 'none';
+        }
+
+        function closeDeleteModal() {
+            window.deleteData = null;
+            document.getElementById('deleteModal').style.display = 'none';
+        }
+
+        // Helper functions
+        function generateCategoryId(name) {
+            return name.toLowerCase().replace(/[^a-z0-9]/g, '-');
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString();
+        }
+
+        function showMessage(message, type) {
+            const messageDiv = document.getElementById('message');
+            const messageText = document.getElementById('messageText');
+            
+            messageText.textContent = message;
+            messageDiv.className = `message ${type}`;
+            messageDiv.style.display = 'flex';
+            
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        function hideMessage() {
+            document.getElementById('message').style.display = 'none';
+        }
+
+        // Auto-refresh categories list every 10 seconds
+        setInterval(() => {
+            if (document.getElementById('searchCategories').value === '') {
+                displayCategories();
+            }
+        }, 10000);
+    </script>
+</body>
+</html>
